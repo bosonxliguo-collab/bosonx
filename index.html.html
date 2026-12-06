@@ -1,0 +1,2966 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>阿深的吠畫 · 手繪電子柴犬機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --outline-ink: #231815;
+            --shell-main: #deb07c;
+            --shell-light: #f3d2a8;
+            --shell-dark: #c08c54;
+        }
+
+        body.shell-pink {
+            --shell-main: #f4b6c2;
+            --shell-light: #fbd5dc;
+            --shell-dark: #d98e9c;
+        }
+
+        body.shell-cream {
+            --shell-main: #efe2cc;
+            --shell-light: #fbf4e8;
+            --shell-dark: #cfbe9f;
+        }
+
+        body.shell-mint {
+            --shell-main: #b7d7c8;
+            --shell-light: #d8ece3;
+            --shell-dark: #8eb5a3;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'M PLUS Rounded 1c', 'Noto Sans TC', sans-serif;
+            background-color: #f7efe2;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 12px;
+            overflow-x: hidden;
+            color: var(--outline-ink);
+        }
+
+        /* 蛋形掌上機主體（拉長直式比例，容納完整常駐狀態表） */
+        .tamagotchi-shell {
+            position: relative;
+            width: 100%;
+            max-width: 416px;
+            background: radial-gradient(circle at 50% 25%, var(--shell-light) 0%, var(--shell-main) 68%, var(--shell-dark) 100%);
+            border-radius: 46% 46% 44% 44% / 38% 38% 36% 36%;
+            padding: 24px 22px 32px 22px;
+            box-shadow:
+                0 22px 42px rgba(72, 42, 18, 0.2),
+                inset 0 8px 16px rgba(255, 255, 255, 0.72),
+                inset 0 -14px 22px rgba(120, 68, 26, 0.28);
+            border: 4px solid var(--outline-ink);
+            margin-top: 22px;
+        }
+
+        /* 頂部鑰匙圈吊環 */
+        .keychain-loop {
+            position: absolute;
+            top: -19px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 22px;
+            border: 4px solid var(--outline-ink);
+            border-bottom: none;
+            border-radius: 22px 22px 0 0;
+            background: var(--shell-main);
+            z-index: 1;
+        }
+        .keychain-ring {
+            position: absolute;
+            top: -31px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            border: 3.5px solid #9c8f84;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        /* 圓潤柴犬雙耳 */
+        .shiba-ear {
+            position: absolute;
+            top: 2px;
+            width: 60px;
+            height: 54px;
+            background: var(--shell-main);
+            border: 4px solid var(--outline-ink);
+            z-index: -1;
+        }
+        .shiba-ear.left {
+            left: 26px;
+            border-radius: 28px 44px 12px 44px;
+            transform: rotate(-18deg);
+        }
+        .shiba-ear.right {
+            right: 26px;
+            border-radius: 44px 28px 44px 12px;
+            transform: rotate(18deg);
+        }
+        .shiba-ear::after {
+            content: '';
+            position: absolute;
+            inset: 9px;
+            background: #fdf6ec;
+            border: 3px solid var(--outline-ink);
+            border-radius: inherit;
+        }
+
+        /* 白色圓角螢幕外框 */
+        .screen-bezel {
+            background: #fffdf9;
+            border-radius: 28px;
+            padding: 10px 12px 10px 12px;
+            box-shadow:
+                inset 0 3px 8px rgba(80, 45, 18, 0.12),
+                0 3px 0 rgba(255, 255, 255, 0.55);
+            border: 4px solid var(--outline-ink);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 遊戲主螢幕視窗（拉長比例容納常駐狀態表） */
+        .illustration-screen {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 4.45;
+            background: #f6e7cf;
+            border-radius: 16px;
+            border: 3.5px solid var(--outline-ink);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: var(--outline-ink);
+        }
+
+        .screen-glare {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 40%);
+            pointer-events: none;
+            z-index: 25;
+        }
+
+        /* 頂部全彩手繪感功能圖示列（6 個主選單） */
+        .icon-bar {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 2px;
+            padding: 5px 5px 4px 5px;
+            background: rgba(255, 252, 245, 0.94);
+            border-bottom: 2.5px solid #231815;
+            z-index: 20;
+        }
+
+        .menu-icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3px 1px;
+            border-radius: 9px;
+            opacity: 0.55;
+            transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .menu-icon-item.active {
+            opacity: 1;
+            background: #ffedd5;
+            border-color: var(--outline-ink);
+            box-shadow: 0 2px 0 var(--outline-ink);
+        }
+
+        /* 底部三顆黃色圓形實體感按鈕 */
+        .buttons-deck {
+            margin-top: 16px;
+            padding: 0 18px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            position: relative;
+            z-index: 5;
+        }
+
+        .btn-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-col.center-col {
+            margin-top: 12px;
+        }
+
+        .tama-btn {
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #fff6be 0%, #ffd56b 65%, #f5ab52 100%);
+            border: 3.5px solid var(--outline-ink);
+            box-shadow:
+                0 5px 0 var(--outline-ink),
+                0 8px 14px rgba(35, 24, 21, 0.2),
+                inset 0 3px 5px rgba(255, 255, 255, 0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+            font-weight: 900;
+            color: var(--outline-ink);
+            cursor: pointer;
+            transition: transform 0.06s ease, box-shadow 0.06s ease;
+        }
+
+        .tama-btn:active, .tama-btn.pressed {
+            transform: translateY(4px);
+            box-shadow:
+                0 1px 0 var(--outline-ink),
+                0 3px 6px rgba(35, 24, 21, 0.18),
+                inset 0 2px 4px rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-main-text {
+            font-size: 14px;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: 0.03em;
+        }
+
+        .btn-key-badge {
+            font-size: 10px;
+            font-weight: 900;
+            line-height: 1;
+            padding: 1.5px 5px;
+            border-radius: 999px;
+            background: rgba(255, 253, 249, 0.78);
+            border: 1.5px solid var(--outline-ink);
+        }
+
+        /* 角色柔和動畫 */
+        @keyframes shibaBreath {
+            0%, 100% { transform: translateY(0px) scale(1, 1); }
+            50% { transform: translateY(-2.5px) scale(1.015, 0.985); }
+        }
+        @keyframes shibaHappyBounce {
+            0%, 100% { transform: translateY(0px) scale(1, 1); }
+            35% { transform: translateY(-11px) scale(0.96, 1.05); }
+            70% { transform: translateY(1px) scale(1.03, 0.96); }
+        }
+        @keyframes shibaChew {
+            0%, 100% { transform: scale(1, 1) rotate(0deg); }
+            25% { transform: scale(1.03, 0.96) rotate(-2deg); }
+            75% { transform: scale(1.03, 0.96) rotate(2deg); }
+        }
+        @keyframes earWiggleLeft {
+            0%, 90%, 100% { transform: rotate(0deg); }
+            94% { transform: rotate(-6deg); }
+        }
+        @keyframes earWiggleRight {
+            0%, 92%, 100% { transform: rotate(0deg); }
+            96% { transform: rotate(6deg); }
+        }
+        @keyframes floatZzz {
+            0% { transform: translate(0, 0) scale(0.8); opacity: 0; }
+            30% { opacity: 1; }
+            100% { transform: translate(11px, -20px) scale(1.12); opacity: 0; }
+        }
+        @keyframes fireworkBurst {
+            0% { transform: scale(0.2); opacity: 0; }
+            45% { opacity: 1; }
+            100% { transform: scale(1.25); opacity: 0; }
+        }
+        @keyframes alertPop {
+            0%, 100% { transform: scale(1) rotate(-4deg); }
+            50% { transform: scale(1.15) rotate(4deg); }
+        }
+        @keyframes bubbleFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-6px) scale(1.08); }
+        }
+        @keyframes spongeScrub {
+            0%, 100% { transform: translate(-8px, -2px) rotate(-12deg); }
+            50% { transform: translate(10px, 3px) rotate(12deg); }
+        }
+        @keyframes shibaWeakShiver {
+            0%, 100% { transform: translate(0px, 2px) rotate(0deg); }
+            25% { transform: translate(-1.5px, 2.5px) rotate(-1deg); }
+            75% { transform: translate(1.5px, 2.5px) rotate(1deg); }
+        }
+        @keyframes mouthChomp {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.32); }
+        }
+
+        .shiba-idle { animation: shibaBreath 2.2s ease-in-out infinite; transform-origin: 100px 115px; }
+        .shiba-happy { animation: shibaHappyBounce 0.6s ease-in-out infinite; transform-origin: 100px 115px; }
+        .shiba-eat { animation: shibaChew 0.45s ease-in-out infinite; transform-origin: 100px 115px; }
+        .shiba-weak { animation: shibaWeakShiver 1.4s ease-in-out infinite; transform-origin: 100px 115px; }
+        .mouth-chomp { animation: mouthChomp 0.34s ease-in-out infinite; transform-origin: 100px 82px; }
+        .ear-l { animation: earWiggleLeft 4s ease-in-out infinite; transform-origin: 68px 46px; }
+        .ear-r { animation: earWiggleRight 4s ease-in-out infinite; transform-origin: 132px 46px; }
+        .zzz-1 { animation: floatZzz 2.4s ease-out infinite; }
+        .zzz-2 { animation: floatZzz 2.4s ease-out 1.2s infinite; }
+        .firework-anim { animation: fireworkBurst 3s ease-out infinite; transform-origin: center; }
+        .alert-pop { animation: alertPop 0.7s ease-in-out infinite; }
+        .bubble-float { animation: bubbleFloat 1.8s ease-in-out infinite; }
+        .sponge-scrub { animation: spongeScrub 0.55s ease-in-out infinite; }
+        @keyframes panelPopIn {
+            0% { transform: scale(0.92) translateY(6px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .overlay-card-pop {
+            animation: panelPopIn 0.16s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            box-shadow: 0 6px 0 #231815, 0 12px 24px rgba(35, 24, 21, 0.45);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部品牌與快捷工具列 -->
+    <header class="w-full max-w-[416px] flex flex-col gap-2 mb-1 px-1">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-orange-400 border-2 border-[#231815] inline-block"></span>
+                <span class="font-black text-sm tracking-tight text-[#231815]">阿深的吠畫 · 手繪電子柴犬機</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="btnCollection" class="px-3 py-1 rounded-full bg-[#fffdf9] border-2 border-[#231815] text-xs font-black shadow-[0_2px_0_#231815] hover:bg-amber-50 active:translate-y-0.5 transition flex items-center gap-1">
+                <span>📖</span><span>七彩柴圖鑑</span>
+            </button>
+            <button id="btnTheme" class="w-8 h-8 rounded-full bg-[#fffdf9] border-2 border-[#231815] text-xs font-black shadow-[0_2px_0_#231815] hover:bg-amber-50 active:translate-y-0.5 transition flex items-center justify-center" title="切換外殼配色">🎨</button>
+            <button id="btnSpeed" class="px-2.5 h-8 rounded-full bg-[#fffdf9] border-2 border-[#231815] text-xs font-black shadow-[0_2px_0_#231815] hover:bg-amber-50 active:translate-y-0.5 transition flex items-center justify-center" title="切換時間速度">1x</button>
+            <button id="btnMute" class="w-8 h-8 rounded-full bg-[#fffdf9] border-2 border-[#231815] text-xs font-black shadow-[0_2px_0_#231815] hover:bg-amber-50 active:translate-y-0.5 transition flex items-center justify-center" title="音效開關">🔊</button>
+        </div>
+    </header>
+
+    <!-- 蛋形手繪電子柴犬機主體 -->
+    <main class="tamagotchi-shell">
+        <div class="keychain-ring"></div>
+        <div class="keychain-loop"></div>
+        <div class="shiba-ear left"></div>
+        <div class="shiba-ear right"></div>
+
+        <!-- 頂部品牌名牌 -->
+        <div class="flex justify-center mb-2.5 relative z-10">
+            <div class="px-4 py-1 rounded-full bg-[#fffdf9] border-3 border-[#231815] shadow-[0_3px_0_#231815] text-xs font-black tracking-wide text-[#231815]">
+                阿深的吠畫 · 七個小彩柴
+            </div>
+        </div>
+
+        <!-- 奶油白螢幕外框 -->
+        <div class="screen-bezel">
+            <!-- 全彩高解析向量插畫螢幕 -->
+            <div class="illustration-screen" id="mainScreen">
+                <div class="screen-glare"></div>
+
+                <!-- 上排六個全彩手繪功能圖示 -->
+                <div class="icon-bar">
+                    <div class="menu-icon-item" data-menu="0" title="餵食">
+                        <span class="text-sm leading-none">🍖</span>
+                        <span class="text-[9.5px] font-black leading-none mt-0.5">餵食</span>
+                    </div>
+                    <div class="menu-icon-item" data-menu="1" title="玩耍">
+                        <span class="text-sm leading-none">🎾</span>
+                        <span class="text-[9.5px] font-black leading-none mt-0.5">玩耍</span>
+                    </div>
+                    <div class="menu-icon-item" data-menu="2" title="洗澡">
+                        <span class="text-sm leading-none">🛁</span>
+                        <span class="text-[9.5px] font-black leading-none mt-0.5">洗澡</span>
+                    </div>
+                    <div class="menu-icon-item" data-menu="3" title="清潔">
+                        <span class="text-sm leading-none">✨</span>
+                        <span class="text-[9.5px] font-black leading-none mt-0.5">清潔</span>
+                    </div>
+                    <div class="menu-icon-item" data-menu="4" title="關燈睡覺">
+                        <span class="text-sm leading-none">🌙</span>
+                        <span class="text-[9.5px] font-black leading-none mt-0.5">睡覺</span>
+                    </div>
+                    <div class="menu-icon-item" data-menu="5" title="狀態">
+                        <span class="text-sm leading-none">📋</span>
+                        <span class="text-[9.5px] font-black leading-none mt-0.5">狀態</span>
+                    </div>
+                </div>
+
+                <!-- 專屬常駐狀態表區塊（不遮擋下方日式和室舞台） -->
+                <div id="statusBoard" class="bg-[#fff8ec] border-b-2 border-[#231815] px-2.5 py-1.5 z-20 flex flex-col gap-1 cursor-pointer hover:bg-[#ffedd5]/60 transition" title="點擊查看詳細狀態卡">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-1.5">
+                            <span id="hudName" class="px-2 py-0.5 rounded-full bg-[#ffedd5] border-2 border-[#231815] text-[10.5px] font-black leading-none">蛋蛋寶寶</span>
+                            <span id="hudLevel" class="px-1.5 py-0.5 rounded-md bg-amber-300 border-2 border-[#231815] text-[10px] font-black leading-none">LV.1</span>
+                        </div>
+                        <div id="hudHearts" class="flex items-center gap-0.5 text-[11px] leading-none" title="好感度">
+                            ❤️❤️❤️❤️🤍
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-x-2.5 gap-y-1 text-[9.5px] font-black">
+                        <div class="flex items-center gap-1">
+                            <span class="shrink-0">飽足</span>
+                            <div class="flex-1 h-2 bg-stone-200 rounded-full border border-[#231815] overflow-hidden">
+                                <div id="barHunger" class="h-full bg-orange-400 transition-all duration-300" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span class="shrink-0">心情</span>
+                            <div class="flex-1 h-2 bg-stone-200 rounded-full border border-[#231815] overflow-hidden">
+                                <div id="barHappy" class="h-full bg-rose-400 transition-all duration-300" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span class="shrink-0">清潔</span>
+                            <div class="flex-1 h-2 bg-stone-200 rounded-full border border-[#231815] overflow-hidden">
+                                <div id="barClean" class="h-full bg-sky-400 transition-all duration-300" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1" title="每玩1次扣1格，睡覺每1分鐘回復1格">
+                            <span class="shrink-0">體力</span>
+                            <div id="barEnergyCells" class="flex-1 flex items-center gap-0.5">
+                                <span class="flex-1 h-2 rounded-xs bg-emerald-400 border border-[#231815]"></span>
+                                <span class="flex-1 h-2 rounded-xs bg-emerald-400 border border-[#231815]"></span>
+                                <span class="flex-1 h-2 rounded-xs bg-emerald-400 border border-[#231815]"></span>
+                                <span class="flex-1 h-2 rounded-xs bg-emerald-400 border border-[#231815]"></span>
+                                <span class="flex-1 h-2 rounded-xs bg-emerald-400 border border-[#231815]"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 中央全彩日式緣側舞台區 -->
+                <div class="relative flex-1 w-full overflow-hidden flex items-center justify-center" id="stageArea">
+
+                    <!-- 手繪對話泡泡 -->
+                    <div id="speechBubble" class="hidden absolute top-2 z-20 px-3 py-1 bg-white border-2 border-[#231815] rounded-2xl text-[11px] font-extrabold shadow-[0_2px_0_#231815] max-w-[90%] text-center">
+                        汪！今天要吃大腸包小腸還是牛肉麵？
+                    </div>
+
+                    <!-- 需求警告小驚嘆號 -->
+                    <div id="alertBadge" class="hidden absolute top-2 right-2.5 z-20 alert-pop w-6 h-6 rounded-full bg-rose-400 border-2 border-[#231815] text-white font-black text-xs flex items-center justify-center shadow-[0_2px_0_#231815]">
+                        !
+                    </div>
+
+                    <!-- 全彩向量 SVG 插畫舞台 (直接點擊柴犬也可摸摸頭互動) -->
+                    <div id="svgStage" class="w-full h-full cursor-pointer flex items-center justify-center" title="點擊摸摸柴柴！">
+                        <!-- 由 JS 動態渲染精緻手繪風格 SVG 場景與小彩柴 -->
+                    </div>
+
+                    <!-- 全彩手繪風彈出選單層 (高對比遮罩 + 立體手繪卡片) -->
+                    <div id="overlayBackdrop" class="hidden absolute inset-0 z-30 bg-[#231815]/45 backdrop-blur-[1px] p-2.5 flex items-center justify-center">
+                        <div id="overlayPanel" class="overlay-card-pop w-full h-full bg-[#fffdf9] border-[3px] border-[#231815] rounded-2xl p-2.5 flex flex-col justify-between">
+                            <!-- 動態填入內容 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部操作提示條 -->
+                <div class="px-2.5 py-1 bg-[#fffcf7]/95 border-t-2 border-[#231815] flex items-center justify-between text-[10px] font-extrabold z-20">
+                    <span id="footerHint">Z:選擇 · X:確定 · C:摸頭/返回</span>
+                    <span id="footerAge" class="px-1.5 py-0.2 rounded bg-amber-100 border border-[#231815]">蛋蛋期</span>
+                </div>
+            </div>
+
+            <!-- 白色螢幕框下方簽名 -->
+            <div class="flex items-center justify-between mt-1.5 px-1">
+                <span class="text-[10px] font-extrabold tracking-tight text-[#231815]/55">SHIBAGOTCHI · ILLUSTRATED</span>
+                <span class="text-[11px] font-black text-[#231815]">🐾 阿深的吠畫</span>
+            </div>
+        </div>
+
+        <!-- 底部三顆黃色圓形實體感按鈕（文字與 Z/X/C 鍵標直接設計在按鍵內） -->
+        <div class="buttons-deck">
+            <div class="btn-col">
+                <button id="btnA" class="tama-btn" aria-label="選擇 (Z)">
+                    <span class="btn-main-text">選擇</span>
+                    <span class="btn-key-badge">Z</span>
+                </button>
+            </div>
+            <div class="btn-col center-col">
+                <button id="btnB" class="tama-btn" aria-label="確定 (X)">
+                    <span class="btn-main-text">確定</span>
+                    <span class="btn-key-badge">X</span>
+                </button>
+            </div>
+            <div class="btn-col">
+                <button id="btnC" class="tama-btn" aria-label="返回 (C)">
+                    <span class="btn-main-text">返回</span>
+                    <span class="btn-key-badge">C</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- 底部操作說明 -->
+    <footer class="mt-4 text-center text-xs font-bold text-[#231815]/80 flex flex-wrap justify-center items-center gap-x-3 gap-y-1.5">
+        <span>👆 直接點擊螢幕上的小彩柴可以摸頭撒嬌！</span>
+        <span>⌨️ 支援鍵盤 <kbd class="px-1.5 py-0.5 bg-white rounded border border-[#231815] font-black">Z</kbd> / <kbd class="px-1.5 py-0.5 bg-white rounded border border-[#231815] font-black">X</kbd> / <kbd class="px-1.5 py-0.5 bg-white rounded border border-[#231815] font-black">C</kbd></span>
+    </footer>
+
+    <!-- 《七個小彩柴》角色圖鑑彈窗 -->
+    <div id="collectionModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-[#fffdf9] border-4 border-[#231815] rounded-3xl max-w-lg w-full max-h-[86vh] flex flex-col shadow-[0_10px_0_#231815] overflow-hidden">
+            <div class="bg-[#e8ba88] px-5 py-3.5 border-b-3 border-[#231815] flex items-center justify-between">
+                <div>
+                    <h2 class="font-black text-base text-[#231815]">🐾 七個小彩柴 · 插畫角色圖鑑</h2>
+                    <p class="text-xs font-bold text-[#231815]/75">阿深的吠畫原創角色 · 點擊即可切換領養陪伴</p>
+                </div>
+                <button id="closeCollectionBtn" class="w-8 h-8 rounded-full bg-white border-2 border-[#231815] hover:bg-rose-100 flex items-center justify-center font-black text-sm shadow-[0_2px_0_#231815]">✕</button>
+            </div>
+            <div id="collectionGrid" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#f7efe2]"></div>
+            <div class="px-4 py-3 bg-[#ffedd5] border-t-2 border-[#231815] flex items-center justify-between text-xs font-black text-[#231815]">
+                <span id="unlockedCountText">已解鎖：1 / 7 隻</span>
+                <button id="btnResetHatch" class="px-3.5 py-1.5 rounded-full bg-orange-400 border-2 border-[#231815] text-[#231815] font-black shadow-[0_2px_0_#231815] hover:bg-orange-300 active:translate-y-0.5 transition">🥚 重新抽蛋孵化</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    /**
+     * =========================================================================
+     * 《阿深的吠畫 · 手繪電子柴犬機 (SHIBAGOTCHI · ILLUSTRATED)》
+     * 包含：完整 7 隻小彩柴個性台詞庫 + 4 款玩耍小遊戲 + 手繪向量插畫舞台
+     * =========================================================================
+     */
+
+    // 1. 可愛清脆的電子寵物音效 (Web Audio API)
+    class ToyAudio {
+        constructor() {
+            this.ctx = null;
+            this.muted = false;
+        }
+        init() {
+            if (!this.ctx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) this.ctx = new AudioContext();
+            }
+            if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        }
+        playPop(freq, duration = 0.08, type = 'triangle', delay = 0) {
+            if (this.muted) return;
+            try {
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime + delay;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + duration);
+            } catch (e) {}
+        }
+        beepSelect() { this.playPop(520, 0.055, 'triangle', 0); }
+        beepConfirm() {
+            this.playPop(580, 0.06, 'triangle', 0);
+            this.playPop(820, 0.08, 'triangle', 0.06);
+        }
+        beepCancel() {
+            this.playPop(440, 0.06, 'triangle', 0);
+            this.playPop(330, 0.08, 'triangle', 0.06);
+        }
+        beepHappy() {
+            [523, 659, 784, 1046].forEach((f, i) => this.playPop(f, 0.09, 'sine', i * 0.07));
+        }
+        beepEat() {
+            [380, 480, 380, 560].forEach((f, i) => this.playPop(f, 0.06, 'triangle', i * 0.08));
+        }
+        beepAlert() {
+            this.playPop(880, 0.09, 'square', 0);
+            this.playPop(880, 0.09, 'square', 0.14);
+        }
+        beepHatch() {
+            [392, 523, 659, 784, 1046].forEach((f, i) => this.playPop(f, 0.11, 'triangle', i * 0.09));
+        }
+    }
+    const audio = new ToyAudio();
+
+    // 2. 《七個小彩柴》精準角色資料庫 (每位角色各有 3 種互不重複的最愛美食)
+    const SHIBA_CAST = [
+        {
+            id: 'bailao',
+            name: '白老大',
+            title: '霸氣酷帥白柴大哥',
+            type: 'white',
+            favFoods: ['紅燒牛肉麵', '香酥鹹酥雞', '古早味滷肉飯'],
+            desc: '全身純白毛色搭配粉紅小鼻頭，平時帶著微瞇酷酷的老大氣場，泡澡和吃牛肉麵、鹹酥雞、滷肉飯時超享受！',
+            quotes: ['哼，本老大今天心情不錯。', '坐好，賞本老大一口台灣美食吧！', '有我在，大家儘管放心玩！', '毛髮雪白是老大的堅持。'],
+            bathQuote: '泡在木頭澡盆裡最能維持本老大的雪白毛髮了！',
+            twFoodQuote: '這碗台灣道地小吃夠份量，深得老大心！',
+            favFoodQuote: '唔喔喔！！是本老大最愛的「{food}」！太美味了吧！！😍❤️'
+        },
+        {
+            id: 'shanyin',
+            name: '山陰哥',
+            title: '面具花紋山陰柴',
+            type: 'shanyin',
+            favFoods: ['大腸包小腸', '夜市蚵仔煎', '嘉義火雞肉飯'],
+            desc: '純白底毛搭配獨特的額頭眼周棕褐面具花紋，眼神溫柔微彎，逛夜市吃大腸包小腸、蚵仔煎與火雞肉飯最開心。',
+            quotes: ['嘿嘿～今天也要開開心心！', '我的眼周花紋是不是很特別呀？', '一起坐在走廊吹風最舒服了～', '阿深畫畫辛苦啦，休息一下！'],
+            bathQuote: '頭頂放條小毛巾泡熱水澡，舒服到快睡著啦～',
+            twFoodQuote: '邊搖波浪鼓邊逛夜市吃好料，太幸福囉！',
+            favFoodQuote: '哇啊～是我最愛的「{food}」！！好吃到尾巴狂搖啦！！😍❤️'
+        },
+        {
+            id: 'achih',
+            name: '阿赤',
+            title: '經典元氣赤柴',
+            type: 'red',
+            favFoods: ['爆汁湯包', '三色花見糰子', '花生捲冰淇淋'],
+            desc: '溫暖赤橘棕色毛髮與奶油白臉頰，笑容燦爛充滿活力，最喜歡泡泡澡和吃爆汁湯包、三色糰子與花生捲冰淇淋！',
+            quotes: ['汪嗚！今天也要元氣滿滿！', '喝杯熱茶配肉乾最享受了～', '陪我玩小遊戲嘛，我有二十種玩法喔！', '七個小彩柴缺一不可！'],
+            bathQuote: '噗嚕噗嚕～泡泡澡洗香香，尾巴都蓬鬆起來了！',
+            twFoodQuote: '小心燙口！這台灣小吃也太美味了吧汪！',
+            favFoodQuote: '汪嗚嗚！！是我最愛的「{food}」！！超喜歡超幸福的啦！！😍❤️'
+        },
+        {
+            id: 'xiaohei',
+            name: '小黑',
+            title: '豆豆眉黑柴寶貝',
+            type: 'black',
+            favFoods: ['脆皮臭豆腐', '新竹貢丸湯', '藥燉排骨湯'],
+            desc: '深炭黑棕毛色配上兩顆超可愛的淺棕圓潤豆豆眉，最愛熱呼呼的臭豆腐、新竹貢丸湯與藥燉排骨湯。',
+            quotes: ['你看我的豆豆眉圓不圓？', '咔滋咔滋…好香好脆好好吃喔！', '黑得發亮才是帥氣指標！', '肚子咕嚕咕嚕叫了啦～'],
+            bathQuote: '洗完澡毛髮黑得發亮，連豆豆眉都更精神了！',
+            twFoodQuote: '台灣夜市美食簡直無敵，再來一份！',
+            favFoodQuote: '眼睛發亮！！是我最愛的「{food}」！！超喜歡你了汪！！😍❤️'
+        },
+        {
+            id: 'humazi',
+            name: '胡麻仔',
+            title: '焦糖胡麻貪吃鬼',
+            type: 'sesame',
+            favFoods: ['彰化肉圓', '香甜大西瓜', '芒果牛奶雪花冰'],
+            desc: '深焙焦糖褐與暖米色交織的胡麻毛色，看到彰化肉圓、大西瓜和芒果雪花冰就會大快朵頤！',
+            quotes: ['夏天的西瓜和雪花冰最消暑啦！', '我不是烤焦，是迷人的胡麻色！', '嘻嘻，來追我呀～', '吃飽才有力氣繼續耍寶！'],
+            bathQuote: '搓搓泡泡好清涼，洗掉滿身汗水真暢快！',
+            twFoodQuote: 'Q 彈口感加上滿滿好料，一口接一口停不下來！',
+            favFoodQuote: '天哪！！是我最愛的「{food}」！！好吃到飛上天啦！！😍❤️'
+        },
+        {
+            id: 'maomao',
+            name: '毛毛',
+            title: '雙層蓬鬆長毛柴',
+            type: 'fluffy',
+            favFoods: ['土鳳梨酥', '黑糖粉圓豆花', '車輪餅紅豆口味'],
+            desc: '臉頰兩側有著炸開來的雙層毛茸茸長毛，最愛土鳳梨酥、黑糖粉圓豆花與爆餡紅豆車輪餅！',
+            quotes: ['臉頰毛毛太蓬，風吹會飄喔～', '甜甜的點心軟糯糯好好吃！', '抱起來像大顆暖暖包汪！', '幫我梳梳毛嘛，好舒服～'],
+            bathQuote: '濕答答的毛毛變小隻了，吹乾又會蓬成一顆球喔！',
+            twFoodQuote: '香甜可口的台灣點心最療癒了，好幸福汪～',
+            favFoodQuote: '嗚哇～是我最愛的「{food}」！！全身毛毛都幸福到蓬起來啦！！😍❤️'
+        },
+        {
+            id: 'xizhuang',
+            name: '西裝弟',
+            title: '帥氣領巾反差萌柴',
+            type: 'suit',
+            favFoods: ['珍珠奶茶', '蘇打冰棒', '古早味蛋餅'],
+            desc: '穿著整齊深色領巾與小背心，外表專業有禮貌，早餐愛吃古早味蛋餅、下午茶必喝珍奶配蘇打冰棒！',
+            quotes: ['領巾已繫好，隨時準備出發！', '偶爾偷吃一根蘇打冰棒不算摸魚吧？', '今天也順利完成任務了汪！', '請多多指教，我是西裝弟！'],
+            bathQuote: '脫下小領巾泡個熱水澡，消除整天工作的疲勞汪！',
+            twFoodQuote: '下班來一份台灣美食，就是最棒的犒賞！',
+            favFoodQuote: '太感動了！！竟然是我最愛的「{food}」！！一生追隨您汪！！😍❤️'
+        }
+    ];
+
+    // 全彩手繪道具食物清單 (21 款台灣美味與點心)
+    const FOOD_ITEMS = [
+        { id: 'beefnoodle', name: '紅燒牛肉麵', tag: '台灣經典', hunger: 3, happy: 2, msg: '大塊半筋半肉配濃郁湯頭，飽足感爆表！' },
+        { id: 'popcornchicken', name: '香酥鹹酥雞', tag: '台灣宵夜', hunger: 2, happy: 3, msg: '現炸鹹酥雞配九層塔，香氣逼人汪！' },
+        { id: 'braisedpork', name: '古早味滷肉飯', tag: '台灣國民美食', hunger: 3, happy: 2, msg: '油亮噴香的手切滷肉汁淋在白飯上，連扒三碗汪！' },
+        { id: 'sausage', name: '大腸包小腸', tag: '台灣夜市', hunger: 2, happy: 2, msg: '炭烤糯米腸夾香腸配蒜片，太對味啦！' },
+        { id: 'oysteromelette', name: '夜市蚵仔煎', tag: '台灣夜市', hunger: 2, happy: 2, msg: '粉漿煎得微焦酥脆，配上粉紅甜辣醬太滿足了！' },
+        { id: 'turkeyrice', name: '嘉義火雞肉飯', tag: '台灣名小吃', hunger: 3, happy: 2, msg: '鮮嫩火雞肉絲淋上油蔥雞油，香噴噴汪！' },
+        { id: 'xiaolongbao', name: '爆汁湯包', tag: '台灣名點', hunger: 2, happy: 2, msg: '輕輕咬一口湯汁滿溢，鮮甜滿分！' },
+        { id: 'dango', name: '三色花見糰子', tag: '和風點心', hunger: 1, happy: 2, msg: 'QQ糯糯的三色糰子最棒了！' },
+        { id: 'peanutice', name: '花生捲冰淇淋', tag: '宜蘭名產', hunger: 1, happy: 3, msg: '現刨花生糖磚配芋頭冰與香菜，清爽又特別！' },
+        { id: 'stinkytofu', name: '脆皮臭豆腐', tag: '台灣特色', hunger: 2, happy: 3, msg: '外酥內嫩塞滿台式泡菜，越香越好吃汪！' },
+        { id: 'meatballsoup', name: '新竹貢丸湯', tag: '台灣湯品', hunger: 2, happy: 2, msg: 'Q彈多汁的貢丸搭配芹菜清湯，暖胃又滿足！' },
+        { id: 'herbalribs', name: '藥燉排骨湯', tag: '夜市進補', hunger: 3, happy: 2, msg: '甘甜中藥湯頭燉煮軟嫩排骨，喝完元氣滿滿！' },
+        { id: 'bawan', name: '彰化肉圓', tag: '台灣小吃', hunger: 2, happy: 2, msg: '外皮超 Q 彈，甜鹹米醬好涮嘴！' },
+        { id: 'watermelon', name: '香甜大西瓜', tag: '夏日果物', hunger: 2, happy: 1, msg: '啊姆！西瓜多汁又清涼！' },
+        { id: 'mangoice', name: '芒果牛奶雪花冰', tag: '台灣冰品', hunger: 1, happy: 3, msg: '滿滿愛文芒果丁配煉乳雪花冰，幸福感爆棚！' },
+        { id: 'pineapplecake', name: '土鳳梨酥', tag: '台灣伴手禮', hunger: 1, happy: 2, msg: '酥鬆奶香外皮包著酸甜鳳梨內餡，配熱茶最棒！' },
+        { id: 'tofu_pudding', name: '黑糖粉圓豆花', tag: '古早味甜品', hunger: 1, happy: 2, msg: '綿密手工豆花配Q彈粉圓與炒黑糖水，超療癒！' },
+        { id: 'wheelcake', name: '車輪餅紅豆口味', tag: '銅板點心', hunger: 1, happy: 2, msg: '剛烤好的脆皮車輪餅爆出滿滿綿密紅豆餡！' },
+        { id: 'boba', name: '珍珠奶茶', tag: '台灣手搖', hunger: 2, happy: 2, msg: 'Q 彈黑糖珍珠奶茶幸福滿分！' },
+        { id: 'popsicle', name: '蘇打冰棒', tag: '清涼冰品', hunger: 1, happy: 2, msg: '冰冰涼涼超消暑汪！' },
+        { id: 'eggcrepe', name: '古早味蛋餅', tag: '台灣早餐', hunger: 2, happy: 2, msg: '粉漿蛋餅煎得外酥內軟，淋上醬油膏太讚了！' }
+    ];
+
+    // 20 款玩耍迷你小遊戲清單
+    const PLAY_GAMES = [
+        { id: 'GUESS_LR', name: '猜左右', icon: '👈', desc: '猜猜小彩柴要看向左邊還是右邊！' },
+        { id: 'TOSS_BALL', name: '丟網球', icon: '🎾', desc: '看準力量條時機按 X 鍵丟出網球！' },
+        { id: 'CATCH_BONE', name: '接骨頭', icon: '🦴', desc: 'Z 往左、X 往右移動接住掉落骨頭！' },
+        { id: 'RPS', name: '猜拳大賽', icon: '✊', desc: 'Z 切換剪刀石頭布，X 出拳一決勝負！' },
+        { id: 'PET_RHYTHM', name: '摸頭節奏', icon: '💓', desc: '等愛心縮放到圓圈框內時按下 X 鍵！' },
+        { id: 'SNACK_REFLEX', name: '搶點心大戰', icon: '⚡', desc: '看到「開動！」瞬間立刻按下 X 鍵！' },
+        { id: 'SIMON_MEMORY', name: '柴柴記憶考驗', icon: '🧠', desc: '記住小彩柴示範的 Z / X 指令順序！' },
+        { id: 'WALK_JUMP', name: '散步躲障礙', icon: '🐕', desc: '傍晚散步遇到小石頭時按 X 鍵跳躍！' },
+        { id: 'DIG_TREASURE', name: '草地挖寶藏', icon: '🐾', desc: '用 Z 鍵連打挖掘草地，挖出埋藏的大肉骨！' },
+        { id: 'TAIL_SPIN', name: '追尾巴轉圈圈', icon: '🌀', desc: '等旋轉指標停在金色星星區域時按下 X 鍵！' },
+        { id: 'HIGH_LOW', name: '骨頭比大小', icon: '🎲', desc: '猜下一張數字牌比目前大(X)還是小(Z)！' },
+        { id: 'FLY_DISC', name: '接飛盤大賽', icon: '🥏', desc: '看準飛盤飛過頭頂中央時按下 X 鍵躍起咬住！' },
+        { id: 'BALLOON_POP', name: '吹氣球挑戰', icon: '🎈', desc: '連按 X 鍵把氣球吹到目標線，小心別吹破囉！' },
+        { id: 'BOBA_SHAKE', name: '手搖珍奶大師', icon: '🧋', desc: '連按 Z 與 X 搖勻黑糖珍奶，搖滿 12 下！' },
+        { id: 'NIGHT_RING', name: '夜市套圈圈', icon: '⭕', desc: '看準左右擺動的套圈對準獎品時按 X 投出！' },
+        { id: 'SHRIMP_FISH', name: '釣蝦場拉竿', icon: '🦐', desc: '浮標劇烈沉入水裡瞬間，立刻按 X 揚竿釣蝦！' },
+        { id: 'RED_LIGHT', name: '123木頭柴', icon: '🚦', desc: '趁背對時連按 Z 前進，轉頭回看時千萬別動！' },
+        { id: 'DRUM_COUNT', name: '聽聲數波浪鼓', icon: '🥁', desc: '仔細聽波浪鼓敲了幾下，用 Z 調整數字再按 X！' },
+        { id: 'BUBBLE_SCRUB', name: '搓泡泡大作戰', icon: '🫧', desc: '限時內連按 X 鍵搓出滿屋子閃亮大泡泡！' },
+        { id: 'STAR_CATCH', name: '屋頂接流星', icon: '🌠', desc: 'Z 往左、X 往右移動接住夜空落下的許願星！' }
+    ];
+
+    // 寫信喚回離家出走柴柴的三種信件選項
+    const RECALL_LETTERS = [
+        { title: '🍖 美食誘惑信', text: '「家裡已經準備好滿滿的台灣小吃和肉乾，快回來大吃一頓吧！」' },
+        { title: '💌 思念道歉信', text: '「對不起最近太忙忽略你了，沒有你在和室跑來跑去真的好孤單…」' },
+        { title: '🎾 約定玩耍信', text: '「新的網球和飛盤都買好了！回來一起在榻榻米上玩到飽吧！」' }
+    ];
+
+    // 3. 遊戲存檔與狀態管理
+    const DEFAULT_STATE = {
+        phase: 'EGG', // 'EGG' | 'HATCHING' | 'PLAYING' | 'RUNAWAY'
+        petId: 'achih',
+        unlockedIds: ['achih', 'bailao', 'shanyin', 'xiaohei', 'humazi', 'maomao', 'xizhuang'],
+        hunger: 3,        // 0 ~ 4
+        happiness: 4,     // 0 ~ 4
+        cleanliness: 4,   // 0 ~ 4
+        energy: 5,        // 0 ~ 5（滿格 5 格，睡覺每 1 分鐘回復 1 格）
+        affection: 3,     // 0 ~ 5 顆愛心
+        exp: 0,           // 升級經驗值
+        level: 1,         // LV.1 ~ 99
+        poopCount: 0,     // 0 ~ 2
+        crumbCount: 0,    // 連續餵食 5 次出現的食物碎屑（0 ~ 2）
+        feedStreakCount: 0, // 連續餵食計數器
+        playDirtCount: 0, // 玩耍累積髒污次數（滿 5 次變髒需洗澡）
+        isSleeping: false,
+        lightsOff: false,
+        ageTicks: 0
+    };
+
+    let state = loadState();
+
+    let ui = {
+        menuIndex: 0,         // 0:餵食, 1:玩耍, 2:洗澡, 3:清潔, 4:睡覺, 5:狀態
+        subMode: 'NONE',      // 'NONE' | 'HATCH_SELECT' | 'FEED_MENU' | 'PLAY_MENU' | 'PLAY_GAME' | 'STATS_VIEW' | 'WRITE_LETTER'
+        subCursor: 0,
+        petAnim: 'idle',      // 'idle' | 'happy' | 'eat' | 'eat_fav' | 'bath'
+        animTimer: 0,
+        activeFoodId: null,
+        speechText: '',
+        speechTimer: 0,
+        activeGameId: 'GUESS_LR',
+        gameState: {},
+        speedMultiplier: 1
+    };
+
+    let gameLoopTimer = null;
+
+    function loadState() {
+        try {
+            const raw = localStorage.getItem('shibagotchi_illus_v4');
+            if (raw) return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+        } catch (e) {}
+        return { ...DEFAULT_STATE };
+    }
+
+    function saveState() {
+        try {
+            localStorage.setItem('shibagotchi_illus_v4', JSON.stringify(state));
+        } catch (e) {}
+    }
+
+    function gainExp(amount) {
+        state.exp += amount;
+        while (state.exp >= state.level * 10) {
+            state.exp -= state.level * 10;
+            state.level++;
+            state.affection = Math.min(5, state.affection + 1);
+            audio.beepHappy();
+            triggerSpeech(`升級到 LV.${state.level} 啦！好感度上升！`, 3.5);
+        }
+    }
+
+    function getCurrentShiba() {
+        return SHIBA_CAST.find(s => s.id === state.petId) || SHIBA_CAST[2];
+    }
+
+    function triggerSpeech(text, durationSec = 3.2) {
+        ui.speechText = text;
+        ui.speechTimer = durationSec;
+        updateUI();
+    }
+
+    function triggerAnim(animName, durationSec = 1.8, foodId = null) {
+        ui.petAnim = animName;
+        ui.animTimer = durationSec;
+        ui.activeFoodId = foodId;
+        renderStageSVG();
+    }
+
+    function isFavoriteFood(shiba, food) {
+        return Boolean(shiba && food && Array.isArray(shiba.favFoods) && shiba.favFoods.includes(food.name));
+    }
+
+    // 檢查心情是否歸 0 而離家出走
+    function checkRunawayCondition() {
+        if (state.phase === 'PLAYING' && state.happiness <= 0) {
+            stopGameLoop();
+            state.phase = 'RUNAWAY';
+            state.isSleeping = false;
+            state.lightsOff = false;
+            ui.subMode = 'NONE';
+            ui.speechTimer = 0;
+            audio.beepAlert();
+            saveState();
+            renderOverlayPanel();
+            renderStageSVG();
+            updateUI();
+            return true;
+        }
+        return false;
+    }
+
+    // =========================================================================
+    // 4. 《阿深的吠畫》專屬全彩手繪向量 SVG 角色生成器
+    // =========================================================================
+    function getAutoMood() {
+        if (state.isSleeping) return 'sleep';
+        if (ui.petAnim === 'eat_fav') return 'eat_fav';
+        if (ui.petAnim !== 'idle') return ui.petAnim;
+        // 依據數值自動判斷：體力過低(<=1) -> 肚子餓 -> 憂鬱 -> 平日元氣
+        if (state.energy <= 1) return 'weak';
+        if (state.hunger <= 1) return 'hungry';
+        if (state.happiness <= 1 || state.cleanliness <= 1 || state.poopCount > 0 || state.crumbCount > 0) return 'sad';
+        return 'idle';
+    }
+
+    function buildShibaCharacterSVG(shibaType, mood = 'idle', extraFood = null) {
+        const palettes = {
+            white:   { fur: '#FFFFFF', cheek: '#FFFFFF', earInner: '#F7D2D6', nose: '#8E4A4E', brow: null },
+            shanyin: { fur: '#FFFFFF', cheek: '#FFFFFF', earInner: '#F4D5B8', nose: '#231815', brow: null, mask: '#C89D74' },
+            red:     { fur: '#C88A55', cheek: '#FFFDF9', earInner: '#F3D2B3', nose: '#231815', brow: '#FFFDF9' },
+            black:   { fur: '#332E2D', cheek: '#FFFDF9', earInner: '#C99B78', nose: '#231815', brow: '#D8A373' },
+            sesame:  { fur: '#8C623E', cheek: '#E8D3B9', earInner: '#CFA987', nose: '#231815', brow: '#D5B28C' },
+            fluffy:  { fur: '#C88A55', cheek: '#FFFDF9', earInner: '#F3D2B3', nose: '#231815', brow: '#FFFDF9', fluffy: true },
+            suit:    { fur: '#C88A55', cheek: '#FFFDF9', earInner: '#F3D2B3', nose: '#231815', brow: '#FFFDF9', suit: true }
+        };
+
+        const p = palettes[shibaType] || palettes.red;
+        const ink = '#231815';
+        const isFavEating = mood === 'eat_fav';
+        const isHappy = mood === 'happy' || mood === 'bath' || isFavEating;
+        const isEating = mood === 'eat' || isFavEating;
+        const isSleeping = mood === 'sleep';
+        const isBathing = mood === 'bath';
+        const isSad = mood === 'sad';
+        const isHungry = mood === 'hungry';
+        const isWeak = mood === 'weak';
+
+        const tailSVG = isBathing ? '' : `
+            <path d="M 134 114 C 150 112, 154 94, 142 90 C 134 88, 130 98, 136 102"
+                  fill="${p.fur}" stroke="${ink}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        `;
+
+        let bodySVG = `
+            <path d="M 73 96 C 68 112, 70 128, 78 134 L 122 134 C 130 128, 132 112, 127 96 Z"
+                  fill="${p.fur}" stroke="${ink}" stroke-width="3.8" stroke-linejoin="round"/>
+            <path d="M 84 98 C 82 114, 86 128, 100 128 C 114 128, 118 114, 116 98 Z"
+                  fill="${p.cheek}"/>
+        `;
+
+        if (p.suit && !isBathing) {
+            bodySVG += `
+                <path d="M 73 96 L 88 116 L 100 107 L 112 116 L 127 96 L 116 95 L 100 104 L 84 95 Z"
+                      fill="#332E2D" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M 95 107 L 91 122 L 98 122 L 100 110 L 102 122 L 109 122 L 105 107 Z"
+                      fill="#332E2D" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/>
+            `;
+        }
+
+        if (!isBathing) {
+            bodySVG += `
+                <ellipse cx="81" cy="133" rx="9" ry="6.5" fill="${p.fur}" stroke="${ink}" stroke-width="3.5"/>
+                <ellipse cx="119" cy="133" rx="9" ry="6.5" fill="${p.fur}" stroke="${ink}" stroke-width="3.5"/>
+                <path d="M 76 102 C 66 108, 67 120, 77 121 C 83 121, 85 113, 82 106"
+                      fill="${p.fur}" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M 124 102 C 134 108, 133 120, 123 121 C 117 121, 115 113, 118 106"
+                      fill="${p.fur}" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>
+            `;
+        }
+
+        // 憂鬱、肚子餓或虛弱時，耳朵會垂垂無力
+        const earColor = shibaType === 'shanyin' ? '#C89D74' : p.fur;
+        const droopEars = isSad || isHungry || isWeak;
+        const earsSVG = droopEars ? `
+            <g transform="rotate(-14 63 45)">
+                <path d="M 52 54 L 51 21 C 51 17, 56 16, 59 19 L 78 39 Z"
+                      fill="${earColor}" stroke="${ink}" stroke-width="3.8" stroke-linejoin="round"/>
+                <path d="M 57 47 L 57 28 L 71 41 Z" fill="${p.earInner}"/>
+            </g>
+            <g transform="rotate(14 137 45)">
+                <path d="M 148 54 L 149 21 C 149 17, 144 16, 141 19 L 122 39 Z"
+                      fill="${earColor}" stroke="${ink}" stroke-width="3.8" stroke-linejoin="round"/>
+                <path d="M 143 47 L 143 28 L 129 41 Z" fill="${p.earInner}"/>
+            </g>
+        ` : `
+            <g class="ear-l">
+                <path d="M 52 54 L 51 21 C 51 17, 56 16, 59 19 L 78 39 Z"
+                      fill="${earColor}" stroke="${ink}" stroke-width="3.8" stroke-linejoin="round"/>
+                <path d="M 57 47 L 57 28 L 71 41 Z" fill="${p.earInner}"/>
+            </g>
+            <g class="ear-r">
+                <path d="M 148 54 L 149 21 C 149 17, 144 16, 141 19 L 122 39 Z"
+                      fill="${earColor}" stroke="${ink}" stroke-width="3.8" stroke-linejoin="round"/>
+                <path d="M 143 47 L 143 28 L 129 41 Z" fill="${p.earInner}"/>
+            </g>
+        `;
+
+        let headBaseSVG = '';
+        if (p.fluffy) {
+            headBaseSVG = `
+                <path d="M 60 39 C 80 31, 120 31, 140 39
+                         C 150 45, 155 54, 163 56 L 154 66
+                         C 160 70, 163 76, 159 81 L 149 83
+                         C 143 97, 124 104, 100 104
+                         C 76 104, 57 97, 51 83 L 41 81
+                         C 37 76, 40 70, 46 66 L 37 56
+                         C 45 54, 50 45, 60 39 Z"
+                      fill="${p.fur}" stroke="${ink}" stroke-width="3.8" stroke-linejoin="round"/>
+            `;
+        } else {
+            headBaseSVG = `
+                <path d="M 60 39 C 80 31, 120 31, 140 39
+                         C 154 47, 159 65, 154 81
+                         C 148 97, 126 104, 100 104
+                         C 74 104, 52 97, 46 81
+                         C 41 65, 46 47, 60 39 Z"
+                      fill="${p.fur}" stroke="${ink}" stroke-width="3.8" stroke-linejoin="round"/>
+            `;
+        }
+
+        let facePatchSVG = '';
+        if (shibaType === 'shanyin') {
+            facePatchSVG = `
+                <path d="M 65 44 C 81 38, 94 44, 100 50 C 106 44, 119 38, 135 44
+                         C 145 50, 146 65, 137 71 C 127 77, 113 73, 100 73
+                         C 87 73, 73 77, 63 71 C 54 65, 55 50, 65 44 Z"
+                      fill="${p.mask}"/>
+            `;
+        } else if (shibaType !== 'white') {
+            facePatchSVG = `
+                <path d="M 49 74 C 59 66, 77 72, 89 72 C 94 64, 106 64, 111 72
+                         C 123 72, 141 66, 151 74
+                         C 147 94, 125 102, 100 102
+                         C 75 102, 53 94, 49 74 Z"
+                      fill="${p.cheek}"/>
+            `;
+        }
+
+        const browsSVG = p.brow ? `
+            <ellipse cx="82" cy="53" rx="4.4" ry="3.3" fill="${p.brow}"/>
+            <ellipse cx="118" cy="53" rx="4.4" ry="3.3" fill="${p.brow}"/>
+        ` : '';
+
+        const blushOpacity = isFavEating ? '1' : ((isHappy || isEating) ? '0.94' : (isWeak || isSad ? '0.35' : '0.82'));
+        const blushSVG = `
+            <ellipse cx="61" cy="77" rx="13" ry="9" fill="url(#cheekBlush)" opacity="${blushOpacity}"/>
+            <ellipse cx="139" cy="77" rx="13" ry="9" fill="url(#cheekBlush)" opacity="${blushOpacity}"/>
+        `;
+
+        let eyesSVG = '';
+        if (isFavEating) {
+            eyesSVG = `
+                <g transform="translate(77, 64)">
+                    <path d="M 0 -4 C -3 -8, -9 -6, -9 -1 C -9 4, 0 9, 0 9 C 0 9, 9 4, 9 -1 C 9 -6, 3 -8, 0 -4 Z"
+                          fill="#FF4D6D" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>
+                    <circle cx="-3.5" cy="-2.5" r="1.5" fill="#FFFDF9"/>
+                </g>
+                <g transform="translate(123, 64)">
+                    <path d="M 0 -4 C -3 -8, -9 -6, -9 -1 C -9 4, 0 9, 0 9 C 0 9, 9 4, 9 -1 C 9 -6, 3 -8, 0 -4 Z"
+                          fill="#FF4D6D" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>
+                    <circle cx="-3.5" cy="-2.5" r="1.5" fill="#FFFDF9"/>
+                </g>
+            `;
+        } else if (isSleeping) {
+            eyesSVG = `
+                <path d="M 70 65 Q 78 70 86 65" fill="none" stroke="${ink}" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M 114 65 Q 122 70 130 65" fill="none" stroke="${ink}" stroke-width="3.2" stroke-linecap="round"/>
+            `;
+        } else if (isWeak) {
+            eyesSVG = `
+                <path d="M 70 65 Q 78 68 86 65" fill="none" stroke="${ink}" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M 114 65 Q 122 68 130 65" fill="none" stroke="${ink}" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M 145 45 Q 149 52 145 55 Q 141 52 145 45 Z" fill="#7DD3FC" stroke="${ink}" stroke-width="1.8"/>
+            `;
+        } else if (isHungry) {
+            eyesSVG = `
+                <ellipse cx="77" cy="64" rx="4.6" ry="5.2" fill="${ink}"/>
+                <circle cx="75.5" cy="62" r="1.5" fill="#FFFFFF"/>
+                <ellipse cx="123" cy="64" rx="4.6" ry="5.2" fill="${ink}"/>
+                <circle cx="121.5" cy="62" r="1.5" fill="#FFFFFF"/>
+            `;
+        } else if (isSad) {
+            eyesSVG = `
+                <path d="M 70 65 Q 78 61 86 67" fill="none" stroke="${ink}" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M 114 67 Q 122 61 130 65" fill="none" stroke="${ink}" stroke-width="3.2" stroke-linecap="round"/>
+                <circle cx="71" cy="70" r="2.2" fill="#7DD3FC"/>
+                <circle cx="129" cy="70" r="2.2" fill="#7DD3FC"/>
+            `;
+        } else if (isHappy || isEating || shibaType === 'shanyin') {
+            eyesSVG = `
+                <path d="M 70 66 Q 78 58 86 66" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M 114 66 Q 122 58 130 66" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>
+            `;
+        } else if (shibaType === 'white') {
+            eyesSVG = `
+                <path d="M 70 63 L 85 66" stroke="${ink}" stroke-width="3.6" stroke-linecap="round"/>
+                <circle cx="78" cy="65" r="2.8" fill="${ink}"/>
+                <path d="M 130 63 L 115 66" stroke="${ink}" stroke-width="3.6" stroke-linecap="round"/>
+                <circle cx="122" cy="65" r="2.8" fill="${ink}"/>
+            `;
+        } else {
+            eyesSVG = `
+                <ellipse cx="77" cy="64" rx="4.4" ry="5" fill="${ink}"/>
+                <ellipse cx="123" cy="64" rx="4.4" ry="5" fill="${ink}"/>
+            `;
+        }
+
+        let mouthSVG = `<ellipse cx="100" cy="74" rx="5.8" ry="4" fill="${p.nose}"/>`;
+        if (isFavEating) {
+            mouthSVG += `
+                <g class="mouth-chomp">
+                    <path d="M 85 80 Q 100 76 115 80 C 115 99, 85 99, 85 80 Z"
+                          fill="#FF4D6D" stroke="${ink}" stroke-width="3.2" stroke-linejoin="round"/>
+                    <path d="M 92 89 Q 100 84 108 89" fill="none" stroke="#FFFDF9" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+            `;
+        } else if (isEating) {
+            mouthSVG += `
+                <g class="mouth-chomp">
+                    <path d="M 88 81 Q 100 78 112 81 C 112 95, 88 95, 88 81 Z"
+                          fill="#F26B7A" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M 94 87 Q 100 83 106 87" fill="none" stroke="#D94858" stroke-width="2" stroke-linecap="round"/>
+                </g>
+            `;
+        } else if (isHappy || shibaType === 'shanyin') {
+            // 山陰哥與開心表情：經典超萌小貓嘴＋粉紅小舌頭（完全對齊截圖）
+            mouthSVG += `
+                <path d="M 88 80 Q 94 85 100 79 Q 106 85 112 80"
+                      fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 91 82 C 91 93, 109 93, 109 82 Z"
+                      fill="#F26B7A" stroke="${ink}" stroke-width="2.8" stroke-linejoin="round"/>
+            `;
+        } else if (isWeak) {
+            mouthSVG += `
+                <path d="M 91 85 Q 95.5 82 100 85 Q 104.5 88 109 85"
+                      fill="none" stroke="${ink}" stroke-width="2.8" stroke-linecap="round"/>
+            `;
+        } else if (isHungry) {
+            mouthSVG += `
+                <ellipse cx="100" cy="84" rx="5.5" ry="4.8" fill="#F26B7A" stroke="${ink}" stroke-width="2.6"/>
+                <path d="M 104 88 Q 106 94 103 96" fill="none" stroke="#7DD3FC" stroke-width="2.4" stroke-linecap="round"/>
+            `;
+        } else if (isSad) {
+            mouthSVG += `
+                <path d="M 91 86 Q 100 80 109 86"
+                      fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
+            `;
+        } else if (shibaType === 'white' || shibaType === 'black') {
+            mouthSVG += `
+                <path d="M 94 84 L 100 79 L 106 84 Z"
+                      fill="#F26B7A" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/>
+            `;
+        } else {
+            mouthSVG += `
+                <path d="M 88 80 Q 94 85 100 79 Q 106 85 112 80"
+                      fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 91 82 C 91 93, 109 93, 109 82 Z"
+                      fill="#F26B7A" stroke="${ink}" stroke-width="2.8" stroke-linejoin="round"/>
+            `;
+        }
+
+        // 洗澡頭頂小毛巾
+        const bathTowelSVG = isBathing ? `
+            <g transform="translate(82, 26)">
+                <rect x="0" y="4" width="36" height="11" rx="4" fill="#FFFDF9" stroke="${ink}" stroke-width="2.6"/>
+                <line x1="6" y1="8" x2="30" y2="8" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/>
+            </g>
+        ` : '';
+
+        // 情緒特效（憂鬱烏雲、肚子餓咕嚕波紋）
+        let moodEffectSVG = '';
+        // 食物手繪道具（包含 21 款台灣美味與點心）
+        let foodPropSVG = '';
+        if (extraFood === 'sausage') {
+            foodPropSVG = `
+                <g transform="translate(78, 94) rotate(-8)">
+                    <rect x="0" y="3" width="44" height="15" rx="7.5" fill="#FFFDF9" stroke="${ink}" stroke-width="2.6"/>
+                    <rect x="5" y="0" width="34" height="11" rx="5.5" fill="#B84A39" stroke="${ink}" stroke-width="2.4"/>
+                    <path d="M 10 3 L 14 7 M 22 3 L 26 7 M 32 3 L 35 7" stroke="#F4A261" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
+            `;
+        } else if (extraFood === 'bawan') {
+            foodPropSVG = `
+                <g transform="translate(82, 95)">
+                    <path d="M 2 14 Q 18 22 34 14 L 30 20 L 6 20 Z" fill="#93C5FD" stroke="${ink}" stroke-width="2.2"/>
+                    <ellipse cx="18" cy="11" rx="14" ry="8" fill="#F3E5AB" stroke="${ink}" stroke-width="2.5"/>
+                    <path d="M 9 9 Q 18 14 27 9" fill="none" stroke="#9E3B24" stroke-width="3.2" stroke-linecap="round"/>
+                    <circle cx="15" cy="7" r="2" fill="#4CAF50"/>
+                </g>
+            `;
+        } else if (extraFood === 'xiaolongbao') {
+            foodPropSVG = `
+                <g transform="translate(80, 94)">
+                    <ellipse cx="20" cy="16" rx="18" ry="6" fill="#D4A373" stroke="${ink}" stroke-width="2.4"/>
+                    <circle cx="13" cy="11" r="6.5" fill="#FFFDF9" stroke="${ink}" stroke-width="2.3"/>
+                    <circle cx="26" cy="11" r="6.5" fill="#FFFDF9" stroke="${ink}" stroke-width="2.3"/>
+                    <circle cx="19.5" cy="8" r="6.5" fill="#FFFDF9" stroke="${ink}" stroke-width="2.3"/>
+                </g>
+            `;
+        } else if (extraFood === 'beefnoodle') {
+            foodPropSVG = `
+                <g transform="translate(80, 93)">
+                    <path d="M 2 8 L 38 8 L 32 22 L 8 22 Z" fill="#E76F51" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>
+                    <ellipse cx="20" cy="8" rx="18" ry="4.5" fill="#8C4A27" stroke="${ink}" stroke-width="2.2"/>
+                    <rect x="11" y="5" width="8" height="5" rx="2" fill="#5C2C16"/>
+                    <circle cx="25" cy="7" r="2.5" fill="#4CAF50"/>
+                </g>
+            `;
+        } else if (extraFood === 'popcornchicken') {
+            foodPropSVG = `
+                <g transform="translate(84, 92)">
+                    <path d="M 4 10 L 28 10 L 25 24 L 7 24 Z" fill="#FDE68A" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>
+                    <circle cx="11" cy="8" r="4.5" fill="#D9822B" stroke="${ink}" stroke-width="2"/>
+                    <circle cx="21" cy="8" r="4.5" fill="#C9701E" stroke="${ink}" stroke-width="2"/>
+                    <circle cx="16" cy="5" r="4.5" fill="#E09132" stroke="${ink}" stroke-width="2"/>
+                    <ellipse cx="22" cy="4" rx="3" ry="1.8" fill="#2E7D32"/>
+                </g>
+            `;
+        } else if (extraFood === 'braisedpork' || extraFood === 'turkeyrice') {
+            foodPropSVG = `
+                <g transform="translate(81, 93)">
+                    <path d="M 3 9 L 35 9 L 29 22 L 9 22 Z" fill="#FFFDF9" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>
+                    <ellipse cx="19" cy="9" rx="15" ry="4.5" fill="${extraFood === 'turkeyrice' ? '#FDE68A' : '#9A5B2C'}" stroke="${ink}" stroke-width="2"/>
+                    <circle cx="25" cy="7" r="3" fill="#FACC15" stroke="${ink}" stroke-width="1.5"/>
+                </g>
+            `;
+        } else if (extraFood === 'oysteromelette' || extraFood === 'eggcrepe') {
+            foodPropSVG = `
+                <g transform="translate(80, 95)">
+                    <ellipse cx="20" cy="13" rx="18" ry="8" fill="#FDE047" stroke="${ink}" stroke-width="2.4"/>
+                    <path d="M 8 12 Q 19 17 31 11" fill="none" stroke="${extraFood === 'eggcrepe' ? '#78350F' : '#FB7185'}" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="14" cy="10" r="2.2" fill="#4ADE80"/>
+                    <circle cx="24" cy="14" r="2.2" fill="#4ADE80"/>
+                </g>
+            `;
+        } else if (extraFood === 'mangoice' || extraFood === 'tofu_pudding') {
+            foodPropSVG = `
+                <g transform="translate(82, 91)">
+                    <path d="M 3 14 L 33 14 L 27 24 L 9 24 Z" fill="#60A5FA" stroke="${ink}" stroke-width="2.3"/>
+                    <path d="M 5 14 Q 18 -1 31 14 Z" fill="#FFFDF9" stroke="${ink}" stroke-width="2.2"/>
+                    <rect x="11" y="7" width="6" height="5" rx="1.5" fill="${extraFood === 'tofu_pudding' ? '#3F2E26' : '#F59E0B'}" stroke="${ink}" stroke-width="1.5"/>
+                    <rect x="19" y="8" width="6" height="5" rx="1.5" fill="${extraFood === 'tofu_pudding' ? '#3F2E26' : '#FBBF24'}" stroke="${ink}" stroke-width="1.5"/>
+                </g>
+            `;
+        } else if (extraFood === 'pineapplecake' || extraFood === 'wheelcake') {
+            foodPropSVG = `
+                <g transform="translate(84, 94)">
+                    <rect x="2" y="3" width="28" height="16" rx="${extraFood === 'wheelcake' ? '8' : '3'}" fill="#F3C677" stroke="${ink}" stroke-width="2.5"/>
+                    <line x1="2" y1="11" x2="30" y2="11" stroke="${extraFood === 'wheelcake' ? '#7F1D1D' : '#D97706'}" stroke-width="2.5"/>
+                </g>
+            `;
+        } else if (extraFood === 'stinkytofu') {
+            foodPropSVG = `
+                <g transform="translate(81, 93)">
+                    <rect x="3" y="6" width="14" height="14" rx="2" fill="#D99B52" stroke="${ink}" stroke-width="2.3"/>
+                    <rect x="19" y="6" width="14" height="14" rx="2" fill="#C9883E" stroke="${ink}" stroke-width="2.3"/>
+                    <path d="M 11 4 Q 18 1 25 4" fill="none" stroke="#86EFAC" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+            `;
+        } else if (extraFood === 'meatballsoup' || extraFood === 'herbalribs') {
+            foodPropSVG = `
+                <g transform="translate(81, 93)">
+                    <path d="M 3 9 L 35 9 L 29 22 L 9 22 Z" fill="#38BDF8" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>
+                    <ellipse cx="19" cy="9" rx="15" ry="4.5" fill="${extraFood === 'herbalribs' ? '#451A03' : '#FEF3C7'}" stroke="${ink}" stroke-width="2"/>
+                    <circle cx="15" cy="8" r="4" fill="#D6D3D1" stroke="${ink}" stroke-width="1.8"/>
+                    <circle cx="24" cy="8" r="4" fill="#D6D3D1" stroke="${ink}" stroke-width="1.8"/>
+                </g>
+            `;
+        } else if (extraFood === 'peanutice') {
+            foodPropSVG = `
+                <g transform="translate(80, 94) rotate(-6)">
+                    <rect x="2" y="4" width="38" height="14" rx="7" fill="#FEF9C3" stroke="${ink}" stroke-width="2.4"/>
+                    <circle cx="14" cy="8" r="4" fill="#C084FC"/>
+                    <circle cx="24" cy="8" r="4" fill="#FDE047"/>
+                    <circle cx="19" cy="11" r="2" fill="#22C55E"/>
+                </g>
+            `;
+        } else if (extraFood === 'watermelon') {
+            foodPropSVG = `
+                <g transform="translate(82, 96)">
+                    <path d="M 0 6 Q 18 24 36 6 Z" fill="#4CAF50" stroke="${ink}" stroke-width="2.8" stroke-linejoin="round"/>
+                    <path d="M 3 6 Q 18 20 33 6 Z" fill="#FF5A67" stroke="${ink}" stroke-width="2"/>
+                    <circle cx="13" cy="10" r="1.3" fill="${ink}"/>
+                    <circle cx="18" cy="12" r="1.3" fill="${ink}"/>
+                    <circle cx="23" cy="10" r="1.3" fill="${ink}"/>
+                </g>
+            `;
+        } else if (extraFood === 'dango') {
+            foodPropSVG = `
+                <g transform="translate(56, 86) rotate(-18)">
+                    <line x1="0" y1="14" x2="36" y2="14" stroke="#A67C52" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="12" cy="14" r="6" fill="#F7A8B8" stroke="${ink}" stroke-width="2.5"/>
+                    <circle cx="22" cy="14" r="6" fill="#FFFDF9" stroke="${ink}" stroke-width="2.5"/>
+                    <circle cx="32" cy="14" r="6" fill="#88C973" stroke="${ink}" stroke-width="2.5"/>
+                </g>
+            `;
+        } else if (extraFood === 'popsicle') {
+            foodPropSVG = `
+                <g transform="translate(112, 82) rotate(12)">
+                    <rect x="7" y="18" width="5" height="14" rx="2" fill="#E3B786" stroke="${ink}" stroke-width="2.4"/>
+                    <rect x="1" y="0" width="17" height="21" rx="7" fill="#4CC9F0" stroke="${ink}" stroke-width="2.8"/>
+                </g>
+            `;
+        } else if (extraFood === 'boba') {
+            foodPropSVG = `
+                <g transform="translate(110, 86)">
+                    <line x1="12" y1="-6" x2="10" y2="6" stroke="#231815" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M 2 6 L 20 6 L 17 26 L 5 26 Z" fill="#D99B62" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/>
+                    <circle cx="8" cy="22" r="2" fill="${ink}"/>
+                    <circle cx="13" cy="23" r="2" fill="${ink}"/>
+                    <circle cx="11" cy="19" r="2" fill="${ink}"/>
+                </g>
+            `;
+        }
+
+        return `
+            <g>
+                ${tailSVG}
+                ${bodySVG}
+                ${earsSVG}
+                ${headBaseSVG}
+                ${facePatchSVG}
+                ${browsSVG}
+                ${blushSVG}
+                ${eyesSVG}
+                ${mouthSVG}
+                ${bathTowelSVG}
+                ${foodPropSVG}
+                ${moodEffectSVG}
+            </g>
+        `;
+    }
+
+    // 5. 渲染完整全彩日式緣側舞台 SVG（含洗澡木盆與 8 款玩耍小遊戲畫面）
+    function renderStageSVG() {
+        const container = document.getElementById('svgStage');
+        const isNight = state.lightsOff;
+
+        const bgSVG = isNight ? `
+            <rect x="0" y="0" width="200" height="150" fill="#2E3244"/>
+            <circle cx="38" cy="30" r="10" fill="#D4D96A" opacity="0.85"/>
+            <g class="firework-anim" stroke="#F7A8B8" stroke-width="1.6" stroke-linecap="round">
+                <line x1="152" y1="22" x2="152" y2="38"/><line x1="144" y1="30" x2="160" y2="30"/>
+                <line x1="146" y1="24" x2="158" y2="36"/><line x1="158" y1="24" x2="146" y2="36"/>
+            </g>
+            <g class="firework-anim" style="animation-delay:1.4s" stroke="#A8E6CF" stroke-width="1.4" stroke-linecap="round">
+                <line x1="65" y1="36" x2="65" y2="48"/><line x1="59" y1="42" x2="71" y2="42"/>
+                <line x1="61" y1="38" x2="69" y2="46"/><line x1="69" y1="38" x2="61" y2="46"/>
+            </g>
+            <path d="M 74 0 L 126 0 L 126 30 L 101 30 L 100 18 L 99 30 L 74 30 Z"
+                  fill="#B8876D" stroke="#231815" stroke-width="2.5"/>
+            <rect x="0" y="122" width="200" height="28" fill="#7A5638" stroke="#231815" stroke-width="3"/>
+            <line x1="0" y1="134" x2="200" y2="134" stroke="#231815" stroke-width="2"/>
+        ` : `
+            <rect x="0" y="0" width="200" height="150" fill="#F8E9D2"/>
+            <rect x="24" y="8" width="152" height="114" fill="#FFF8EC" stroke="#A67B56" stroke-width="3"/>
+            <line x1="100" y1="8" x2="100" y2="122" stroke="#A67B56" stroke-width="3"/>
+            <line x1="24" y1="48" x2="176" y2="48" stroke="#A67B56" stroke-width="2.5"/>
+            <line x1="24" y1="86" x2="176" y2="86" stroke="#A67B56" stroke-width="2.5"/>
+            <path d="M 72 0 L 128 0 L 128 32 L 101 32 L 100 18 L 99 32 L 72 32 Z"
+                  fill="#E3AC8B" stroke="#231815" stroke-width="2.8" stroke-linejoin="round"/>
+            <ellipse cx="85" cy="14" rx="3" ry="1.5" transform="rotate(-25 85 14)" fill="#FBE4D8"/>
+            <ellipse cx="115" cy="18" rx="3" ry="1.5" transform="rotate(20 115 18)" fill="#FBE4D8"/>
+            <rect x="-4" y="122" width="208" height="30" fill="#B5835A" stroke="#231815" stroke-width="3.2"/>
+            <line x1="0" y1="134" x2="200" y2="134" stroke="#231815" stroke-width="2.4"/>
+        `;
+
+        let foregroundSVG = '';
+
+        if (state.phase === 'EGG' || state.phase === 'HATCHING') {
+            const shakeClass = state.phase === 'HATCHING' ? 'shiba-happy' : 'shiba-idle';
+            foregroundSVG = `
+                <g class="${shakeClass}">
+                    <ellipse cx="100" cy="128" rx="26" ry="5" fill="#231815" opacity="0.18"/>
+                    <path d="M 100 48 C 122 48, 134 74, 134 98 C 134 118, 120 128, 100 128 C 80 128, 66 118, 66 98 C 66 74, 78 48, 100 48 Z"
+                          fill="#FFFDF9" stroke="#231815" stroke-width="3.8"/>
+                    <circle cx="88" cy="84" r="6" fill="#D99B62"/>
+                    <circle cx="81" cy="76" r="2.5" fill="#D99B62"/>
+                    <circle cx="88" cy="73" r="2.5" fill="#D99B62"/>
+                    <circle cx="95" cy="76" r="2.5" fill="#D99B62"/>
+                    <ellipse cx="114" cy="102" rx="7" ry="5" fill="#F3C697"/>
+                    ${state.phase === 'HATCHING' ? `
+                        <path d="M 80 88 L 92 94 L 102 86 L 112 95 L 122 88" fill="none" stroke="#231815" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    ` : ''}
+                </g>
+                <g transform="translate(100, 140)">
+                    <rect x="-58" y="-11" width="116" height="16" rx="8" fill="#FFFDF9" stroke="#231815" stroke-width="2.2"/>
+                    <text x="0" y="0" text-anchor="middle" font-size="9.5" font-weight="900" fill="#231815">
+                        ${state.phase === 'HATCHING' ? '咔啦咔啦…要破殼啦！' : '按確定孵化 · 按選擇挑柴柴'}
+                    </text>
+                </g>
+            `;
+        } else if (state.phase === 'RUNAWAY') {
+            const shiba = getCurrentShiba();
+            foregroundSVG = `
+                <!-- 離家出走留下的信封與行李包袱腳印 -->
+                <g class="runaway-letter-item cursor-pointer shiba-idle" transform="translate(100, 96)">
+                    <title>點擊寫信喚回小彩柴！</title>
+                    <ellipse cx="0" cy="30" rx="34" ry="5" fill="#231815" opacity="0.16"/>
+                    <rect x="-26" y="-12" width="52" height="36" rx="5" fill="#FFFDF9" stroke="#231815" stroke-width="3"/>
+                    <path d="M -26 -12 L 0 9 L 26 -12" fill="none" stroke="#231815" stroke-width="2.8" stroke-linejoin="round"/>
+                    <circle cx="0" cy="9" r="6" fill="#F43F5E" stroke="#231815" stroke-width="2"/>
+                </g>
+                <g transform="translate(100, 140)">
+                    <rect x="-86" y="-11" width="172" height="16" rx="8" fill="#FEE2E2" stroke="#231815" stroke-width="2.2"/>
+                    <text x="0" y="0" text-anchor="middle" font-size="9.2" font-weight="900" fill="#231815">
+                        ${shiba.name}傷心離家出走了…點信封或按 確定(X) 寫信喚回
+                    </text>
+                </g>
+            `;
+        } else if (ui.subMode === 'PLAY_GAME') {
+            foregroundSVG = renderMiniGameSVG();
+        } else {
+            const shiba = getCurrentShiba();
+            const isBathing = ui.petAnim === 'bath' && !state.isSleeping;
+            const mood = getAutoMood();
+            const animClass = state.isSleeping
+                ? 'shiba-idle'
+                : (isBathing || ui.petAnim === 'eat_fav' ? 'shiba-happy' : (mood === 'weak' ? 'shiba-weak' : `shiba-${ui.petAnim}`));
+
+            let poopsSVG = '';
+            for (let i = 0; i < state.poopCount; i++) {
+                const px = 158 - i * 24;
+                poopsSVG += `
+                    <g transform="translate(${px}, 112)" class="poop-item cursor-pointer" data-poop-index="${i}">
+                        <title>點擊清理便便！</title>
+                        <rect x="-4" y="-4" width="26" height="22" fill="transparent"/>
+                        <path d="M 4 14 C 0 14, 0 9, 5 9 C 2 9, 2 5, 7 5 C 6 2, 11 1, 12 5 C 16 5, 16 9, 13 9 C 18 9, 18 14, 14 14 Z"
+                              fill="#8C583A" stroke="#231815" stroke-width="2.4" stroke-linejoin="round"/>
+                    </g>
+                `;
+            }
+
+            // 連續餵食 5 次出現的食物碎屑與點心包裝紙（非便便）
+            let crumbsSVG = '';
+            for (let i = 0; i < (state.crumbCount || 0); i++) {
+                const cx = 24 + i * 26;
+                crumbsSVG += `
+                    <g transform="translate(${cx}, 114)" class="crumb-item cursor-pointer" data-crumb-index="${i}">
+                        <title>點擊清掃食物碎屑！</title>
+                        <rect x="-4" y="-4" width="26" height="20" fill="transparent"/>
+                        <!-- 揉皺的點心包裝紙與餅乾屑 -->
+                        <path d="M 2 11 L 6 5 L 13 7 L 17 4 L 20 11 L 13 14 L 6 13 Z"
+                              fill="#FDE68A" stroke="#231815" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="4" cy="14" r="1.8" fill="#D97706" stroke="#231815" stroke-width="1"/>
+                        <circle cx="18" cy="13" r="1.6" fill="#B45309" stroke="#231815" stroke-width="1"/>
+                        <circle cx="11" cy="15" r="1.5" fill="#F59E0B"/>
+                    </g>
+                `;
+            }
+
+            const sleepPropSVG = state.isSleeping ? `
+                <path d="M 66 106 Q 100 98 134 106 L 136 135 L 64 135 Z"
+                      fill="#93C5FD" stroke="#231815" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M 66 106 Q 100 98 134 106 L 134 114 Q 100 106 66 114 Z"
+                      fill="#DBEAFE" stroke="#231815" stroke-width="2.5"/>
+                <text x="136" y="54" font-size="13" font-weight="900" fill="#FFFDF9" stroke="#231815" stroke-width="0.8" class="zzz-1">z</text>
+                <text x="148" y="42" font-size="16" font-weight="900" fill="#FFFDF9" stroke="#231815" stroke-width="0.8" class="zzz-2">Z</text>
+            ` : '';
+
+            // 洗澡日式檜木澡盆、肥皂泡泡與海綿動畫
+            const bathTubSVG = isBathing ? `
+                <g>
+                    <!-- 木頭澡盆 -->
+                    <path d="M 52 103 L 148 103 L 140 135 L 60 135 Z" fill="#D49B63" stroke="#231815" stroke-width="3.2" stroke-linejoin="round"/>
+                    <line x1="55" y1="114" x2="145" y2="114" stroke="#8C583A" stroke-width="2.5"/>
+                    <line x1="58" y1="125" x2="142" y2="125" stroke="#8C583A" stroke-width="2.5"/>
+                    <!-- 綿密肥皂泡泡堆 -->
+                    <circle cx="64" cy="102" r="9" fill="#FFFDF9" stroke="#231815" stroke-width="2.4"/>
+                    <circle cx="80" cy="100" r="10" fill="#E0F2FE" stroke="#231815" stroke-width="2.4"/>
+                    <circle cx="100" cy="102" r="11" fill="#FFFDF9" stroke="#231815" stroke-width="2.4"/>
+                    <circle cx="120" cy="100" r="10" fill="#E0F2FE" stroke="#231815" stroke-width="2.4"/>
+                    <circle cx="136" cy="102" r="9" fill="#FFFDF9" stroke="#231815" stroke-width="2.4"/>
+                    <!-- 漂浮大泡泡 -->
+                    <circle cx="42" cy="52" r="7" fill="#E0F2FE" stroke="#231815" stroke-width="2" class="bubble-float"/>
+                    <circle cx="158" cy="46" r="8.5" fill="#E0F2FE" stroke="#231815" stroke-width="2" class="bubble-float" style="animation-delay:0.6s"/>
+                    <circle cx="164" cy="76" r="5" fill="#FFFDF9" stroke="#231815" stroke-width="1.8" class="bubble-float" style="animation-delay:1.1s"/>
+                    <!-- 黃色洗澡海綿 -->
+                    <g transform="translate(130, 78)" class="sponge-scrub">
+                        <rect x="0" y="0" width="22" height="14" rx="5" fill="#FDE047" stroke="#231815" stroke-width="2.4"/>
+                        <circle cx="6" cy="5" r="1.4" fill="#CA8A04"/>
+                        <circle cx="14" cy="4" r="1.4" fill="#CA8A04"/>
+                        <circle cx="10" cy="9" r="1.4" fill="#CA8A04"/>
+                        <circle cx="17" cy="9" r="1.4" fill="#CA8A04"/>
+                    </g>
+                </g>
+            ` : '';
+
+            const happyHeartsSVG = ((ui.petAnim === 'happy' || ui.petAnim === 'eat_fav') && !state.isSleeping) ? `
+                <path d="M 46 46 C 46 42, 40 42, 40 46 C 40 50, 46 54, 46 54 C 46 54, 52 50, 52 46 C 52 42, 46 42, 46 46 Z"
+                      fill="#FF6B81" stroke="#231815" stroke-width="2"/>
+                <path d="M 154 42 C 154 38, 148 38, 148 42 C 148 46, 154 50, 154 50 C 154 50, 160 46, 160 42 C 160 38, 154 38, 154 42 Z"
+                      fill="#FF6B81" stroke="#231815" stroke-width="2"/>
+                ${ui.petAnim === 'eat_fav' ? `
+                    <path d="M 34 72 C 34 69, 29 69, 29 72 C 29 75, 34 78, 34 78 C 34 78, 39 75, 39 72 C 39 69, 34 69, 34 72 Z"
+                          fill="#FF4D6D" stroke="#231815" stroke-width="1.8"/>
+                    <path d="M 166 70 C 166 67, 161 67, 161 70 C 161 73, 166 76, 166 76 C 166 76, 171 73, 171 70 C 171 67, 166 67, 166 70 Z"
+                          fill="#FF4D6D" stroke="#231815" stroke-width="1.8"/>
+                ` : ''}
+            ` : '';
+
+            // 身體變髒時的泥巴小斑點與灰塵特效（清潔度 <= 1）
+            const dirtyMarksSVG = (state.cleanliness <= 1 && !isBathing && !state.isSleeping) ? `
+                <g opacity="0.88">
+                    <circle cx="84" cy="114" r="3.2" fill="#8C583A" stroke="#231815" stroke-width="1.5"/>
+                    <circle cx="116" cy="118" r="2.8" fill="#8C583A" stroke="#231815" stroke-width="1.5"/>
+                    <circle cx="72" cy="84" r="2.4" fill="#A16207" stroke="#231815" stroke-width="1.3"/>
+                    <path d="M 48 92 Q 52 88 56 92 M 144 88 Q 148 84 152 88" stroke="#78716C" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </g>
+            ` : '';
+
+            foregroundSVG = `
+                <ellipse cx="100" cy="134" rx="34" ry="5" fill="#231815" opacity="0.2"/>
+                <g class="${animClass}">
+                    ${buildShibaCharacterSVG(shiba.type, mood, ui.activeFoodId)}
+                    ${dirtyMarksSVG}
+                </g>
+                ${bathTubSVG}
+                ${sleepPropSVG}
+                ${poopsSVG}
+                ${crumbsSVG}
+                ${happyHeartsSVG}
+            `;
+        }
+
+        container.innerHTML = `
+            <svg viewBox="0 0 200 150" class="w-full h-full preserve-3d">
+                <defs>
+                    <radialGradient id="cheekBlush" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#FF8FA3" stop-opacity="0.9"/>
+                        <stop offset="65%" stop-color="#FFB3C1" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#FFB3C1" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                ${bgSVG}
+                ${foregroundSVG}
+            </svg>
+        `;
+    }
+
+    // 8 款玩耍小遊戲 SVG 舞台渲染
+    function renderMiniGameSVG() {
+        const shiba = getCurrentShiba();
+        const gs = ui.gameState;
+        const banner = (text, bg = '#FFFDF9') => `
+            <g transform="translate(100, 22)">
+                <rect x="-78" y="-11" width="156" height="20" rx="10" fill="${bg}" stroke="#231815" stroke-width="2.4"/>
+                <text x="0" y="2.5" text-anchor="middle" font-size="10" font-weight="900" fill="#231815">${text}</text>
+            </g>
+        `;
+        const footer = (text) => `
+            <g transform="translate(100, 138)">
+                <rect x="-78" y="-11" width="156" height="17" rx="8.5" fill="#FFEDD5" stroke="#231815" stroke-width="2.2"/>
+                <text x="0" y="0.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#231815">${text}</text>
+            </g>
+        `;
+
+        if (ui.activeGameId === 'GUESS_LR') {
+            if (gs.result === null) {
+                return `
+                    <g class="shiba-idle">${buildShibaCharacterSVG(shiba.type, 'idle')}</g>
+                    ${banner('猜猜我要看向哪一邊？')}
+                    ${footer('Z/選擇: ◀ 左邊　　X/確定: 右邊 ▶')}
+                `;
+            }
+            const isWin = gs.result === 'WIN';
+            const shiftX = gs.targetDir === 'LEFT' ? -18 : 18;
+            return `
+                <g transform="translate(${shiftX}, 0)" class="${isWin ? 'shiba-happy' : ''}">
+                    ${buildShibaCharacterSVG(shiba.type, isWin ? 'happy' : 'idle')}
+                </g>
+                ${banner(isWin ? '猜對了！開心搖尾巴 ❤️' : '哎呀！我看向另一邊啦～', isWin ? '#DCFCE7' : '#FEE2E2')}
+                ${footer('按 確定(X) 繼續')}
+            `;
+        }
+
+        if (ui.activeGameId === 'TOSS_BALL') {
+            const barX = 40 + (gs.power || 0) * 1.2;
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(-18, 4) scale(0.88)" class="${gs.result === 'WIN' ? 'shiba-happy' : 'shiba-idle'}">
+                    ${buildShibaCharacterSVG(shiba.type, gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                <circle cx="${done ? (gs.result === 'WIN' ? 168 : 132) : 135}" cy="${done ? (gs.result === 'WIN' ? 42 : 112) : 95}" r="8" fill="#A3E635" stroke="#231815" stroke-width="2.5"/>
+                ${banner(done ? (gs.result === 'WIN' ? '完美全壘打！柴柴接住啦！' : '力道差一點點～再試試！') : '瞄準綠色區域按 確定(X)！', done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9')}
+                <!-- 力量條 -->
+                <rect x="40" y="114" width="120" height="10" rx="5" fill="#FFFDF9" stroke="#231815" stroke-width="2.2"/>
+                <rect x="86" y="115" width="28" height="8" fill="#4ADE80"/>
+                <polygon points="${barX},112 ${barX - 4},106 ${barX + 4},106" fill="#EF4444" stroke="#231815" stroke-width="1.5"/>
+                ${footer(done ? '按 確定(X) 繼續' : '抓準中央綠區按下 確定(X)！')}
+            `;
+        }
+
+        if (ui.activeGameId === 'CATCH_BONE') {
+            const px = gs.playerX || 100;
+            const bx = gs.boneX || 100;
+            const by = gs.boneY || 40;
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(${px - 100}, 12) scale(0.82)">
+                    ${buildShibaCharacterSVG(shiba.type, done && gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                ${!done ? `
+                    <g transform="translate(${bx}, ${by})">
+                        <rect x="-9" y="-3" width="18" height="6" rx="2" fill="#FFFDF9" stroke="#231815" stroke-width="2"/>
+                        <circle cx="-9" cy="-3" r="3" fill="#FFFDF9" stroke="#231815" stroke-width="1.8"/>
+                        <circle cx="-9" cy="3" r="3" fill="#FFFDF9" stroke="#231815" stroke-width="1.8"/>
+                        <circle cx="9" cy="-3" r="3" fill="#FFFDF9" stroke="#231815" stroke-width="1.8"/>
+                        <circle cx="9" cy="3" r="3" fill="#FFFDF9" stroke="#231815" stroke-width="1.8"/>
+                    </g>
+                ` : ''}
+                ${banner(done ? (gs.result === 'WIN' ? `接滿 ${gs.score} 根骨頭大勝利！` : '哎呀漏接了，下次再來！') : `接骨頭！已接：${gs.score || 0} / 3 根`, done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9')}
+                ${footer(done ? '按 確定(X) 繼續' : 'Z/選擇: ◀ 往左　　X/確定: 往右 ▶')}
+            `;
+        }
+
+        if (ui.activeGameId === 'RPS') {
+            const choices = ['✊ 石頭', '✌️ 剪刀', '🖐️ 布'];
+            const idx = gs.playerChoice || 0;
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(0, 6) scale(0.86)" class="${gs.result === 'WIN' ? 'shiba-happy' : 'shiba-idle'}">
+                    ${buildShibaCharacterSVG(shiba.type, gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                ${banner(done ? `柴柴出 ${choices[gs.cpuChoice]}！${gs.result === 'WIN' ? '你贏了！' : gs.result === 'DRAW' ? '平手！' : '柴柴獲勝！'}` : `你的出拳：${choices[idx]}`, done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEF3C7') : '#FFFDF9')}
+                ${footer(done ? '按 確定(X) 繼續' : 'Z/選擇: 換拳　　X/確定: 出拳')}
+            `;
+        }
+
+        if (ui.activeGameId === 'PET_RHYTHM') {
+            const r = gs.pulseRadius || 28;
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(0, 8) scale(0.84)" class="${gs.result === 'WIN' ? 'shiba-happy' : 'shiba-idle'}">
+                    ${buildShibaCharacterSVG(shiba.type, gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                <!-- 節奏目標圓框與動態縮放愛心圈 -->
+                <circle cx="100" cy="64" r="18" fill="none" stroke="#22C55E" stroke-width="4" stroke-dasharray="4 2"/>
+                <circle cx="100" cy="64" r="${r}" fill="none" stroke="#F43F5E" stroke-width="3"/>
+                ${banner(done ? (gs.result === 'WIN' ? '節奏完美！摸頭超舒服 ❤️' : '拍子差了一點點～') : '等紅圈重合綠圈時按 確定(X)！', done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9')}
+                ${footer(done ? '按 確定(X) 繼續' : '看準節奏按下 確定(X)！')}
+            `;
+        }
+
+        if (ui.activeGameId === 'SNACK_REFLEX') {
+            const ready = gs.signalReady;
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(0, 8) scale(0.85)" class="${gs.result === 'WIN' ? 'shiba-happy' : 'shiba-idle'}">
+                    ${buildShibaCharacterSVG(shiba.type, gs.result === 'WIN' ? 'happy' : 'idle', 'dango')}
+                </g>
+                ${banner(done ? (gs.result === 'WIN' ? '神速反應！搶到美味糰子！' : gs.early ? '偷跑犯規啦！還沒喊開動～' : '慢了一步被柴柴吃掉啦！') : (ready ? '🔥 開動！！快按 確定(X)！！' : '預備備…等訊號出現再按…'), ready && !done ? '#FDE047' : (done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9'))}
+                ${footer(done ? '按 確定(X) 繼續' : '看到「開動！」立刻按 確定(X)')}
+            `;
+        }
+
+        if (ui.activeGameId === 'SIMON_MEMORY') {
+            const seq = gs.seq || ['Z', 'X', 'Z'];
+            const showing = gs.showingIndex >= 0;
+            const done = gs.result !== null;
+            const activeKey = showing ? seq[gs.showingIndex] : null;
+            return `
+                <g transform="translate(0, 8) scale(0.82)">
+                    ${buildShibaCharacterSVG(shiba.type, gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                <!-- Z / X 記憶燈號 -->
+                <circle cx="52" cy="70" r="15" fill="${activeKey === 'Z' ? '#FBBF24' : '#FFFDF9'}" stroke="#231815" stroke-width="3"/>
+                <text x="52" y="75" text-anchor="middle" font-size="13" font-weight="900">Z</text>
+                <circle cx="148" cy="70" r="15" fill="${activeKey === 'X' ? '#FBBF24' : '#FFFDF9'}" stroke="#231815" stroke-width="3"/>
+                <text x="148" y="75" text-anchor="middle" font-size="13" font-weight="900">X</text>
+                ${banner(done ? (gs.result === 'WIN' ? '記憶力滿分！全部按對啦！' : '順序記錯囉，再挑戰一次！') : (showing ? `記住順序 (${gs.showingIndex + 1}/3)...` : `輪到你輸入 (${(gs.inputIdx || 0) + 1}/3)！`), done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9')}
+                ${footer(done ? '按 確定(X) 繼續' : (showing ? '專心看發光按鈕…' : '依序按下 選擇(Z) 或 確定(X)！'))}
+            `;
+        }
+
+        if (ui.activeGameId === 'WALK_JUMP') {
+            const jumpY = gs.jumping ? -24 : 0;
+            const rockX = gs.rockX || 175;
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(-26, ${10 + jumpY}) scale(0.8)">
+                    ${buildShibaCharacterSVG(shiba.type, gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                <!-- 路上的小石頭障礙 -->
+                <path d="M ${rockX - 10} 122 Q ${rockX} 106 ${rockX + 10} 122 Z" fill="#78716C" stroke="#231815" stroke-width="2.5"/>
+                ${banner(done ? (gs.result === 'WIN' ? `成功跳過 ${gs.cleared} 顆石頭！` : '哎呀絆到小石頭啦～') : `散步躲石頭！進度：${gs.cleared || 0} / 2`, done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9')}
+                ${footer(done ? '按 確定(X) 繼續' : '石頭靠近時按 確定(X) 跳躍！')}
+            `;
+        }
+
+        if (ui.activeGameId === 'DIG_TREASURE') {
+            const prog = gs.digProgress || 0;
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(0, 6) scale(0.82)" class="${done && gs.result === 'WIN' ? 'shiba-happy' : 'shiba-eat'}">
+                    ${buildShibaCharacterSVG(shiba.type, done && gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                <ellipse cx="100" cy="120" rx="${14 + prog * 1.4}" ry="6" fill="#92400E" stroke="#231815" stroke-width="2.2"/>
+                ${done && gs.result === 'WIN' ? `<text x="100" y="114" text-anchor="middle" font-size="18">🦴✨</text>` : ''}
+                <rect x="45" y="102" width="110" height="8" rx="4" fill="#FFFDF9" stroke="#231815" stroke-width="2"/>
+                <rect x="46" y="103" width="${prog * 10.8}" height="6" rx="3" fill="#F59E0B"/>
+                ${banner(done ? (gs.result === 'WIN' ? '挖到傳說中的黃金大骨頭！' : '時間到！差一點就挖到了～') : `快連按 選擇(Z) 挖土！(${prog}/10)`, done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9')}
+                ${footer(done ? '按 確定(X) 繼續' : '瘋狂連點 選擇(Z) 挖掘草地！')}
+            `;
+        }
+
+        if (ui.activeGameId === 'TAIL_SPIN') {
+            const angle = gs.angle || 0;
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(0, 10) scale(0.82)" class="${gs.result === 'WIN' ? 'shiba-happy' : 'shiba-idle'}">
+                    ${buildShibaCharacterSVG(shiba.type, gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                <g transform="translate(100, 68)">
+                    <circle cx="0" cy="0" r="24" fill="none" stroke="#FFFDF9" stroke-width="6"/>
+                    <path d="M -8 -22 A 24 24 0 0 1 8 -22" fill="none" stroke="#FACC15" stroke-width="7"/>
+                    <g transform="rotate(${angle})">
+                        <line x1="0" y1="0" x2="0" y2="-24" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="0" cy="-24" r="3.5" fill="#EF4444" stroke="#231815" stroke-width="1.5"/>
+                    </g>
+                </g>
+                ${banner(done ? (gs.result === 'WIN' ? '精準咬住尾巴！轉圈圈成功！' : '轉頭暈了～差一點點！') : '指針轉到正上方黃區按 確定(X)！', done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9')}
+                ${footer(done ? '按 確定(X) 繼續' : '瞄準正上方金色區間按 確定(X)！')}
+            `;
+        }
+
+        if (ui.activeGameId === 'HIGH_LOW') {
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(-32, 8) scale(0.8)" class="${gs.result === 'WIN' ? 'shiba-happy' : 'shiba-idle'}">
+                    ${buildShibaCharacterSVG(shiba.type, gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                <rect x="92" y="52" width="32" height="44" rx="6" fill="#FFFDF9" stroke="#231815" stroke-width="2.5"/>
+                <text x="108" y="80" text-anchor="middle" font-size="18" font-weight="900">${gs.currCard}</text>
+                <rect x="134" y="52" width="32" height="44" rx="6" fill="${done ? '#FEF3C7' : '#FDBA74'}" stroke="#231815" stroke-width="2.5"/>
+                <text x="150" y="80" text-anchor="middle" font-size="18" font-weight="900">${done ? gs.nextCard : '?'}</text>
+                ${banner(done ? (gs.result === 'WIN' ? `翻出 ${gs.nextCard}！完全猜中！` : `翻出 ${gs.nextCard}！猜錯啦～`) : `目前是 ${gs.currCard}，下一張比它大或小？`, done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9')}
+                ${footer(done ? '按 確定(X) 繼續' : '選擇(Z): 猜比較小　確定(X): 猜比較大')}
+            `;
+        }
+
+        if (ui.activeGameId === 'FLY_DISC') {
+            const discX = gs.discX || 180;
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(0, ${done && gs.result === 'WIN' ? -4 : 10}) scale(0.82)" class="${gs.result === 'WIN' ? 'shiba-happy' : 'shiba-idle'}">
+                    ${buildShibaCharacterSVG(shiba.type, gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                <line x1="100" y1="36" x2="100" y2="54" stroke="#22C55E" stroke-width="2" stroke-dasharray="3 2"/>
+                <ellipse cx="${discX}" cy="44" rx="14" ry="4.5" fill="#38BDF8" stroke="#231815" stroke-width="2.2"/>
+                ${banner(done ? (gs.result === 'WIN' ? '空中飛撲完美咬住飛盤！' : '飛盤飛過去啦～再接再厲！') : '等飛盤飛到頭頂正上方按 確定(X)！', done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9')}
+                ${footer(done ? '按 確定(X) 繼續' : '飛盤經過頭頂綠線時按 確定(X)！')}
+            `;
+        }
+
+        if (ui.activeGameId === 'BALLOON_POP') {
+            const size = gs.balloonSize || 14;
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(-30, 10) scale(0.8)" class="${gs.result === 'WIN' ? 'shiba-happy' : 'shiba-idle'}">
+                    ${buildShibaCharacterSVG(shiba.type, gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                <circle cx="128" cy="74" r="30" fill="none" stroke="#22C55E" stroke-width="2.2" stroke-dasharray="4 3"/>
+                ${!(done && gs.popped) ? `
+                    <circle cx="128" cy="74" r="${size}" fill="#FB7185" stroke="#231815" stroke-width="2.5"/>
+                ` : `<text x="128" y="80" text-anchor="middle" font-size="22">💥</text>`}
+                ${banner(done ? (gs.result === 'WIN' ? '氣球吹得又大又圓！太厲害了！' : (gs.popped ? '砰！！吹太大顆破掉啦！' : '時間到！氣球還不夠大喔～')) : '連按 確定(X) 把氣球吹到綠虛線框！', done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9')}
+                ${footer(done ? '按 確定(X) 繼續' : '連按 確定(X) 充氣，別超過綠線！')}
+            `;
+        }
+
+        if (ui.activeGameId === 'BOBA_SHAKE') {
+            const shakes = gs.shakes || 0;
+            const done = gs.result !== null;
+            const tilt = (shakes % 2 === 0 ? -12 : 12);
+            return `
+                <g transform="translate(-26, 10) scale(0.82)" class="${done && gs.result === 'WIN' ? 'shiba-happy' : 'shiba-eat'}">
+                    ${buildShibaCharacterSVG(shiba.type, done && gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                <g transform="translate(132, 72) rotate(${done ? 0 : tilt})">
+                    <rect x="-12" y="-18" width="24" height="36" rx="4" fill="#D99B62" stroke="#231815" stroke-width="2.5"/>
+                    <circle cx="-4" cy="10" r="2.5" fill="#231815"/><circle cx="4" cy="11" r="2.5" fill="#231815"/>
+                </g>
+                ${banner(done ? (gs.result === 'WIN' ? '手搖黑糖珍奶完美出杯！' : '時間到！珍珠還沒搖勻喔～') : `手搖珍奶！連按 Z 或 X (${shakes}/12)`, done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9')}
+                ${footer(done ? '按 確定(X) 繼續' : '交替連按 選擇(Z) / 確定(X) 搖杯！')}
+            `;
+        }
+
+        if (ui.activeGameId === 'NIGHT_RING') {
+            const rx = gs.ringX || 100;
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(0, 12) scale(0.78)" class="${gs.result === 'WIN' ? 'shiba-happy' : 'shiba-idle'}">
+                    ${buildShibaCharacterSVG(shiba.type, gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                <rect x="93" y="42" width="14" height="16" rx="3" fill="#FACC15" stroke="#231815" stroke-width="2.2"/>
+                <ellipse cx="${rx}" cy="${done ? 52 : 66}" rx="16" ry="5" fill="none" stroke="#F43F5E" stroke-width="3.2"/>
+                ${banner(done ? (gs.result === 'WIN' ? '精準套中夜市大獎！' : '套歪了一點點～再試一次！') : '套圈對準中央黃色獎品按 確定(X)！', done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9')}
+                ${footer(done ? '按 確定(X) 繼續' : '瞄準中央獎品按下 確定(X) 投出！')}
+            `;
+        }
+
+        if (ui.activeGameId === 'SHRIMP_FISH') {
+            const bite = gs.biting;
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(-28, 10) scale(0.8)" class="${gs.result === 'WIN' ? 'shiba-happy' : 'shiba-idle'}">
+                    ${buildShibaCharacterSVG(shiba.type, gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                <rect x="82" y="78" width="82" height="24" rx="6" fill="#7DD3FC" stroke="#231815" stroke-width="2.2"/>
+                <circle cx="124" cy="${bite ? 88 : 76}" r="5" fill="${bite ? '#EF4444' : '#FDE047'}" stroke="#231815" stroke-width="2"/>
+                ${banner(done ? (gs.result === 'WIN' ? '釣到肥美泰國蝦啦！' : (gs.early ? '太早拉竿嚇跑蝦子啦！' : '蝦子掙脫跑掉囉～')) : (bite ? '❗ 浮標下沉！快按 確定(X) 拉竿！' : '緊盯浮標…等下沉瞬間再拉竿…'), bite && !done ? '#FDE047' : (done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9'))}
+                ${footer(done ? '按 確定(X) 繼續' : '看到浮標下沉立刻按 確定(X)！')}
+            `;
+        }
+
+        if (ui.activeGameId === 'RED_LIGHT') {
+            const looking = gs.looking;
+            const steps = gs.steps || 0;
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(${-48 + steps * 9}, 10) scale(0.78)" class="${gs.result === 'WIN' ? 'shiba-happy' : 'shiba-idle'}">
+                    ${buildShibaCharacterSVG(shiba.type, gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                <circle cx="162" cy="56" r="14" fill="${looking ? '#EF4444' : '#22C55E'}" stroke="#231815" stroke-width="2.5"/>
+                <text x="162" y="60" text-anchor="middle" font-size="11" font-weight="900" fill="#FFFDF9">${looking ? '停!' : '走!'}</text>
+                ${banner(done ? (gs.result === 'WIN' ? '成功抵達終點！123木頭柴勝利！' : '紅燈被抓到動了一下！') : `${looking ? '紅燈停！千萬別按！' : '綠燈快按 Z 前進！'} (${steps}/10)`, looking && !done ? '#FEE2E2' : (done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#DCFCE7'))}
+                ${footer(done ? '按 確定(X) 繼續' : '綠燈時連按 選擇(Z) 向前衝！')}
+            `;
+        }
+
+        if (ui.activeGameId === 'DRUM_COUNT') {
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(-26, 10) scale(0.8)" class="${gs.result === 'WIN' ? 'shiba-happy' : 'shiba-idle'}">
+                    ${buildShibaCharacterSVG(shiba.type, gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                <rect x="96" y="54" width="66" height="38" rx="8" fill="#FFFDF9" stroke="#231815" stroke-width="2.5"/>
+                <text x="129" y="79" text-anchor="middle" font-size="16" font-weight="900">${gs.playingSound ? '🥁 咚…' : `猜 ${gs.guessCount} 下`}</text>
+                ${banner(done ? (gs.result === 'WIN' ? `答對了！總共敲了 ${gs.targetBeats} 下！` : `猜錯囉！其實敲了 ${gs.targetBeats} 下～`) : (gs.playingSound ? '仔細聽波浪鼓敲了幾下…' : '用 選擇(Z) 調整次數，確定(X) 送出！'), done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9')}
+                ${footer(done ? '按 確定(X) 繼續' : 'Z: 切換數字(2~6)　X: 確認答案')}
+            `;
+        }
+
+        if (ui.activeGameId === 'BUBBLE_SCRUB') {
+            const bubbles = gs.bubbles || 0;
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(0, 10) scale(0.82)" class="${done && gs.result === 'WIN' ? 'shiba-happy' : 'shiba-eat'}">
+                    ${buildShibaCharacterSVG(shiba.type, done && gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                ${Array.from({ length: Math.min(12, bubbles) }, (_, idx) =>
+                    `<circle cx="${42 + (idx * 23) % 120}" cy="${44 + (idx * 17) % 52}" r="7" fill="#E0F2FE" stroke="#231815" stroke-width="1.8"/>`
+                ).join('')}
+                ${banner(done ? (gs.result === 'WIN' ? '搓出滿屋子閃亮泡泡大成功！' : '時間到！泡泡還不夠多喔～') : `連按 確定(X) 搓泡泡！(${bubbles}/12)`, done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9')}
+                ${footer(done ? '按 確定(X) 繼續' : '瘋狂連按 確定(X) 製造泡泡！')}
+            `;
+        }
+
+        if (ui.activeGameId === 'STAR_CATCH') {
+            const px = gs.playerX || 100;
+            const sx = gs.starX || 100;
+            const sy = gs.starY || 35;
+            const done = gs.result !== null;
+            return `
+                <g transform="translate(${px - 100}, 12) scale(0.82)">
+                    ${buildShibaCharacterSVG(shiba.type, done && gs.result === 'WIN' ? 'happy' : 'idle')}
+                </g>
+                ${!done ? `<text x="${sx}" y="${sy}" text-anchor="middle" font-size="18">⭐</text>` : ''}
+                ${banner(done ? (gs.result === 'WIN' ? '接滿 3 顆許願流星大成功！' : '流星劃過去啦～下次再接！') : `屋頂接流星！已接：${gs.score || 0} / 3 顆`, done ? (gs.result === 'WIN' ? '#DCFCE7' : '#FEE2E2') : '#FFFDF9')}
+                ${footer(done ? '按 確定(X) 繼續' : 'Z/選擇: ◀ 往左　　X/確定: 往右 ▶')}
+            `;
+        }
+        return '';
+    }
+
+    // 6. 更新介面、常駐狀態表與覆蓋選單
+    function updateUI() {
+        const alertBadge = document.getElementById('alertBadge');
+        const speechBubble = document.getElementById('speechBubble');
+        const footerAge = document.getElementById('footerAge');
+        const menuItems = document.querySelectorAll('.menu-icon-item');
+
+        menuItems.forEach((el, idx) => {
+            el.classList.toggle('active', state.phase === 'PLAYING' && ui.menuIndex === idx);
+        });
+
+        // 更新頂部專屬常駐狀態表
+        const hudName = document.getElementById('hudName');
+        const hudLevel = document.getElementById('hudLevel');
+        const hudHearts = document.getElementById('hudHearts');
+        const barHunger = document.getElementById('barHunger');
+        const barHappy = document.getElementById('barHappy');
+        const barClean = document.getElementById('barClean');
+        const barEnergyCells = document.getElementById('barEnergyCells');
+
+        if (state.phase === 'EGG' || state.phase === 'HATCHING') {
+            hudName.textContent = '柴柴蛋';
+            hudLevel.textContent = 'LV.0';
+            hudHearts.textContent = '🤍🤍🤍🤍🤍';
+            barHunger.style.width = '100%';
+            barHappy.style.width = '100%';
+            barClean.style.width = '100%';
+            barEnergyCells.innerHTML = Array.from({ length: 5 }, () =>
+                `<span class="flex-1 h-2 rounded-xs bg-emerald-400 border border-[#231815]"></span>`
+            ).join('');
+            alertBadge.classList.add('hidden');
+            speechBubble.classList.add('hidden');
+            footerAge.textContent = '蛋蛋期';
+            return;
+        }
+
+        if (state.phase === 'RUNAWAY') {
+            const shiba = getCurrentShiba();
+            hudName.textContent = `${shiba.name}(離家)`;
+            hudLevel.textContent = `LV.${state.level}`;
+            hudHearts.textContent = '💔'.repeat(Math.max(1, state.affection)) + '🤍'.repeat(Math.max(0, 5 - state.affection));
+            barHunger.style.width = `${(state.hunger / 4) * 100}%`;
+            barHappy.style.width = '0%';
+            barClean.style.width = `${(state.cleanliness / 4) * 100}%`;
+            barEnergyCells.innerHTML = Array.from({ length: 5 }, () =>
+                `<span class="flex-1 h-2 rounded-xs bg-stone-200 border border-[#231815]"></span>`
+            ).join('');
+            alertBadge.classList.remove('hidden');
+            speechBubble.classList.add('hidden');
+            footerAge.textContent = '離家出走中';
+            return;
+        }
+
+        const shiba = getCurrentShiba();
+        const curEnergy = Math.min(5, Math.max(0, state.energy ?? 5));
+        hudName.textContent = shiba.name;
+        hudLevel.textContent = `LV.${state.level}`;
+        hudHearts.textContent = '❤️'.repeat(state.affection) + '🤍'.repeat(5 - state.affection);
+        barHunger.style.width = `${(state.hunger / 4) * 100}%`;
+        barHappy.style.width = `${(state.happiness / 4) * 100}%`;
+        barClean.style.width = `${(state.cleanliness / 4) * 100}%`;
+        barEnergyCells.innerHTML = Array.from({ length: 5 }, (_, idx) => {
+            const filled = idx < curEnergy;
+            const colorClass = filled ? (curEnergy <= 1 ? 'bg-rose-400' : 'bg-emerald-400') : 'bg-stone-200';
+            return `<span class="flex-1 h-2 rounded-xs ${colorClass} border border-[#231815] transition-colors duration-300"></span>`;
+        }).join('');
+        footerAge.textContent = `${Math.floor(state.ageTicks / 60)}歲`;
+
+        const needsHelp = state.hunger <= 1 || state.happiness <= 1 || state.cleanliness <= 1 || curEnergy <= 1 || state.poopCount >= 1 || (state.crumbCount || 0) >= 1;
+        alertBadge.classList.toggle('hidden', !needsHelp || ui.subMode !== 'NONE');
+
+        if (ui.speechTimer > 0 && ui.subMode === 'NONE') {
+            speechBubble.textContent = ui.speechText;
+            speechBubble.classList.remove('hidden');
+        } else {
+            speechBubble.classList.add('hidden');
+        }
+    }
+
+    function renderOverlayPanel() {
+        const backdrop = document.getElementById('overlayBackdrop');
+        const panel = document.getElementById('overlayPanel');
+        if (ui.subMode === 'NONE' || ui.subMode === 'PLAY_GAME') {
+            backdrop.classList.add('hidden');
+            return;
+        }
+        backdrop.classList.remove('hidden');
+
+        if (ui.subMode === 'HATCH_SELECT') {
+            const options = [
+                { label: '🎲 隨機孵化小彩柴', desc: '看看哪一隻小可愛會破殼而出！', shibaType: null },
+                ...SHIBA_CAST.map(s => ({ label: `領養：${s.name}`, desc: `${s.title} · 最愛${s.favFoods.join('、')}`, shibaType: s.type }))
+            ];
+            const current = options[ui.subCursor];
+            const previewSVG = current.shibaType
+                ? `<svg viewBox="35 16 130 124" class="w-12 h-12 shrink-0">${buildShibaCharacterSVG(current.shibaType, 'happy')}</svg>`
+                : `<div class="w-12 h-12 shrink-0 rounded-xl bg-amber-100 border-2 border-[#231815] flex items-center justify-center text-2xl">🥚</div>`;
+
+            panel.innerHTML = `
+                <div class="bg-[#ffedd5] -mx-2.5 -mt-2.5 px-2.5 py-1.5 rounded-t-[13px] border-b-[2.5px] border-[#231815] font-black text-xs flex justify-between items-center">
+                    <span>🥚 選擇孵化小彩柴</span>
+                    <span class="px-1.5 py-0.5 rounded-md bg-white border-2 border-[#231815] text-[10px]">${ui.subCursor + 1} / ${options.length}</span>
+                </div>
+                <div class="my-auto p-2 rounded-xl bg-amber-50 border-2 border-[#231815] flex items-center gap-2.5">
+                    ${previewSVG}
+                    <div class="min-w-0 flex-1">
+                        <div class="font-black text-sm text-orange-700 truncate">▶ ${current.label}</div>
+                        <div class="text-[10.5px] font-bold text-stone-700 mt-0.5 leading-snug">${current.desc}</div>
+                    </div>
+                </div>
+                <div class="bg-stone-100 -mx-2.5 -mb-2.5 px-2.5 py-1.5 rounded-b-[13px] border-t-[2.5px] border-[#231815] text-[10.5px] font-black flex justify-between">
+                    <span class="px-1.5 py-0.5 rounded bg-amber-200 border border-[#231815]">選擇(Z): 切換角色</span>
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-200 border border-[#231815]">確定(X): 確認孵化</span>
+                </div>
+            `;
+        } else if (ui.subMode === 'WRITE_LETTER') {
+            const shiba = getCurrentShiba();
+            const letter = RECALL_LETTERS[ui.subCursor];
+            panel.innerHTML = `
+                <div class="bg-[#ffe4e6] -mx-2.5 -mt-2.5 px-2.5 py-1.5 rounded-t-[13px] border-b-[2.5px] border-[#231815] font-black text-xs flex justify-between items-center">
+                    <span>💌 寫信喚回離家的${shiba.name}</span>
+                    <span class="px-1.5 py-0.5 rounded-md bg-white border-2 border-[#231815] text-[10px]">${ui.subCursor + 1} / ${RECALL_LETTERS.length}</span>
+                </div>
+                <div class="my-auto p-2.5 rounded-xl bg-rose-50/90 border-2 border-[#231815]">
+                    <div class="font-black text-sm text-rose-700">▶ ${letter.title}</div>
+                    <div class="text-[11px] font-bold text-stone-700 mt-1 leading-relaxed">${letter.text}</div>
+                </div>
+                <div class="bg-stone-100 -mx-2.5 -mb-2.5 px-2.5 py-1.5 rounded-b-[13px] border-t-[2.5px] border-[#231815] text-[10.5px] font-black flex justify-between">
+                    <span class="px-1.5 py-0.5 rounded bg-amber-200 border border-[#231815]">選擇(Z): 換一封信</span>
+                    <span class="px-1.5 py-0.5 rounded bg-rose-200 border border-[#231815]">確定(X): 寄出喚回</span>
+                </div>
+            `;
+        } else if (ui.subMode === 'FEED_MENU') {
+            const item = FOOD_ITEMS[ui.subCursor];
+            const shiba = getCurrentShiba();
+            const isFav = isFavoriteFood(shiba, item);
+            panel.innerHTML = `
+                <div class="bg-[#ffedd5] -mx-2.5 -mt-2.5 px-2.5 py-1.5 rounded-t-[13px] border-b-[2.5px] border-[#231815] font-black text-xs flex justify-between items-center">
+                    <span>🍱 台灣美食＆點心選單</span>
+                    <span class="px-1.5 py-0.5 rounded-md bg-white border-2 border-[#231815] text-[10px]">${ui.subCursor + 1} / ${FOOD_ITEMS.length}</span>
+                </div>
+                <div class="my-auto p-2 rounded-xl ${isFav ? 'bg-rose-50 border-rose-500' : 'bg-orange-50/90 border-[#231815]'} border-2">
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="font-black text-sm ${isFav ? 'text-rose-600' : 'text-orange-700'}">▶ ${item.name}</span>
+                        <span class="px-2 py-0.5 rounded-full ${isFav ? 'bg-rose-500 text-white' : 'bg-rose-200 text-[#231815]'} border-2 border-[#231815] text-[10px] font-black shrink-0">${isFav ? '😍 最愛！' : item.tag}</span>
+                    </div>
+                    <div class="mt-1.5 inline-flex items-center gap-2 px-2 py-0.5 rounded-md bg-white border border-[#231815] text-[10.5px] font-black text-[#231815]">
+                        <span>飽足 +${item.hunger}</span>
+                        <span>｜</span>
+                        <span>心情 +${item.happy}</span>
+                    </div>
+                    <div class="text-[10.5px] font-bold text-stone-700 mt-1.5 leading-snug">${item.msg}</div>
+                </div>
+                <div class="bg-stone-100 -mx-2.5 -mb-2.5 px-2.5 py-1.5 rounded-b-[13px] border-t-[2.5px] border-[#231815] text-[10.5px] font-black flex justify-between">
+                    <span class="px-1.5 py-0.5 rounded bg-amber-200 border border-[#231815]">選擇(Z): 下一道</span>
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-200 border border-[#231815]">確定(X): 餵食 · 返回(C)</span>
+                </div>
+            `;
+        } else if (ui.subMode === 'PLAY_MENU') {
+            const game = PLAY_GAMES[ui.subCursor];
+            panel.innerHTML = `
+                <div class="bg-[#fef3c7] -mx-2.5 -mt-2.5 px-2.5 py-1.5 rounded-t-[13px] border-b-[2.5px] border-[#231815] font-black text-xs flex justify-between items-center">
+                    <span>🎮 選擇玩耍小遊戲</span>
+                    <span class="px-1.5 py-0.5 rounded-md bg-white border-2 border-[#231815] text-[10px]">${ui.subCursor + 1} / ${PLAY_GAMES.length}</span>
+                </div>
+                <div class="my-auto p-2 rounded-xl bg-amber-50/90 border-2 border-[#231815] flex items-center gap-2.5">
+                    <div class="w-11 h-11 shrink-0 rounded-xl bg-white border-2 border-[#231815] flex items-center justify-center text-2xl shadow-[0_2px_0_#231815]">
+                        ${game.icon}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="font-black text-sm text-orange-700">▶ ${game.name}</div>
+                        <div class="text-[11px] font-bold text-stone-700 mt-0.5 leading-snug">${game.desc}</div>
+                    </div>
+                </div>
+                <div class="bg-stone-100 -mx-2.5 -mb-2.5 px-2.5 py-1.5 rounded-b-[13px] border-t-[2.5px] border-[#231815] text-[10.5px] font-black flex justify-between">
+                    <span class="px-1.5 py-0.5 rounded bg-amber-200 border border-[#231815]">選擇(Z): 切換遊戲</span>
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-200 border border-[#231815]">確定(X): 開始 · 返回(C)</span>
+                </div>
+            `;
+        } else if (ui.subMode === 'STATS_VIEW') {
+            const shiba = getCurrentShiba();
+            panel.innerHTML = `
+                <div class="bg-[#e0f2fe] -mx-2.5 -mt-2.5 px-2.5 py-1.5 rounded-t-[13px] border-b-[2.5px] border-[#231815] font-black text-xs flex justify-between items-center">
+                    <span>📋 ${shiba.name} (LV.${state.level})</span>
+                    <span class="px-1.5 py-0.5 rounded bg-white border border-[#231815] text-[10px]">${shiba.title}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 text-[10.5px] font-black my-1 p-1.5 rounded-xl bg-stone-50 border-2 border-[#231815]">
+                    <div>飽足：${'🟠'.repeat(state.hunger)}${'⚪'.repeat(4 - state.hunger)}</div>
+                    <div>心情：${'❤️'.repeat(state.happiness)}${'🤍'.repeat(4 - state.happiness)}</div>
+                    <div>清潔：${'🫧'.repeat(state.cleanliness)}${'▫️'.repeat(4 - state.cleanliness)}</div>
+                    <div>體力：${'⚡'.repeat(Math.min(5, state.energy))}${'▫️'.repeat(Math.max(0, 5 - state.energy))}</div>
+                </div>
+                <div class="text-[10px] font-bold text-stone-700 leading-snug">
+                    <div>😍 最愛美食：${shiba.favFoods.join('、')}</div>
+                    <div class="mt-0.5">💡 睡覺每 1 分鐘回復 1 格體力！</div>
+                </div>
+                <div class="bg-stone-100 -mx-2.5 -mb-2.5 px-2.5 py-1.5 rounded-b-[13px] border-t-[2.5px] border-[#231815] text-[10.5px] font-black flex justify-between">
+                    <span>經驗：${state.exp} / ${state.level * 10}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-amber-200 border border-[#231815]">按 確定(X) 或 返回(C)</span>
+                </div>
+            `;
+        }
+    }
+
+    function stopGameLoop() {
+        if (gameLoopTimer) {
+            clearInterval(gameLoopTimer);
+            gameLoopTimer = null;
+        }
+    }
+
+    function startMiniGame(gameId) {
+        stopGameLoop();
+        ui.subMode = 'PLAY_GAME';
+        ui.activeGameId = gameId;
+        ui.gameState = { result: null };
+
+        if (gameId === 'GUESS_LR') {
+            ui.gameState.targetDir = Math.random() < 0.5 ? 'LEFT' : 'RIGHT';
+        } else if (gameId === 'TOSS_BALL') {
+            ui.gameState.power = 0;
+            ui.gameState.dir = 1;
+            gameLoopTimer = setInterval(() => {
+                if (ui.gameState.result !== null) return;
+                ui.gameState.power += ui.gameState.dir * 6;
+                if (ui.gameState.power >= 100) { ui.gameState.power = 100; ui.gameState.dir = -1; }
+                if (ui.gameState.power <= 0) { ui.gameState.power = 0; ui.gameState.dir = 1; }
+                renderStageSVG();
+            }, 60);
+        } else if (gameId === 'CATCH_BONE') {
+            ui.gameState.playerX = 100;
+            ui.gameState.boneX = 45 + Math.floor(Math.random() * 110);
+            ui.gameState.boneY = 30;
+            ui.gameState.score = 0;
+            gameLoopTimer = setInterval(() => {
+                if (ui.gameState.result !== null) return;
+                ui.gameState.boneY += 6;
+                if (ui.gameState.boneY >= 104 && Math.abs(ui.gameState.boneX - ui.gameState.playerX) < 28) {
+                    ui.gameState.score++;
+                    audio.beepSelect();
+                    if (ui.gameState.score >= 3) {
+                        finishMiniGame(true);
+                        return;
+                    }
+                    ui.gameState.boneX = 45 + Math.floor(Math.random() * 110);
+                    ui.gameState.boneY = 30;
+                } else if (ui.gameState.boneY > 125) {
+                    finishMiniGame(false);
+                    return;
+                }
+                renderStageSVG();
+            }, 90);
+        } else if (gameId === 'RPS') {
+            ui.gameState.playerChoice = 0;
+        } else if (gameId === 'PET_RHYTHM') {
+            ui.gameState.pulseRadius = 32;
+            ui.gameState.dir = -1;
+            gameLoopTimer = setInterval(() => {
+                if (ui.gameState.result !== null) return;
+                ui.gameState.pulseRadius += ui.gameState.dir * 1.6;
+                if (ui.gameState.pulseRadius <= 8) ui.gameState.dir = 1;
+                if (ui.gameState.pulseRadius >= 34) ui.gameState.dir = -1;
+                renderStageSVG();
+            }, 60);
+        } else if (gameId === 'SNACK_REFLEX') {
+            ui.gameState.signalReady = false;
+            const waitMs = 1200 + Math.random() * 1800;
+            ui.gameState.timeout = setTimeout(() => {
+                if (ui.subMode === 'PLAY_GAME' && ui.activeGameId === 'SNACK_REFLEX' && ui.gameState.result === null) {
+                    ui.gameState.signalReady = true;
+                    audio.beepAlert();
+                    renderStageSVG();
+                    ui.gameState.loseTimeout = setTimeout(() => {
+                        if (ui.subMode === 'PLAY_GAME' && ui.activeGameId === 'SNACK_REFLEX' && ui.gameState.result === null) {
+                            finishMiniGame(false);
+                        }
+                    }, 1100);
+                }
+            }, waitMs);
+        } else if (gameId === 'SIMON_MEMORY') {
+            const seq = [0, 1, 2].map(() => (Math.random() < 0.5 ? 'Z' : 'X'));
+            ui.gameState.seq = seq;
+            ui.gameState.showingIndex = 0;
+            ui.gameState.inputIdx = 0;
+            let step = 0;
+            gameLoopTimer = setInterval(() => {
+                step++;
+                if (step < seq.length) {
+                    ui.gameState.showingIndex = step;
+                    audio.beepSelect();
+                    renderStageSVG();
+                } else {
+                    ui.gameState.showingIndex = -1;
+                    stopGameLoop();
+                    renderStageSVG();
+                }
+            }, 750);
+        } else if (gameId === 'WALK_JUMP') {
+            ui.gameState.rockX = 185;
+            ui.gameState.jumping = false;
+            ui.gameState.cleared = 0;
+            gameLoopTimer = setInterval(() => {
+                if (ui.gameState.result !== null) return;
+                ui.gameState.rockX -= 7;
+                if (ui.gameState.rockX < 84 && ui.gameState.rockX > 62 && !ui.gameState.jumping) {
+                    finishMiniGame(false);
+                    return;
+                }
+                if (ui.gameState.rockX <= 30) {
+                    ui.gameState.cleared++;
+                    audio.beepSelect();
+                    if (ui.gameState.cleared >= 2) {
+                        finishMiniGame(true);
+                        return;
+                    }
+                    ui.gameState.rockX = 185;
+                }
+                renderStageSVG();
+            }, 85);
+        } else if (gameId === 'DIG_TREASURE') {
+            ui.gameState.digProgress = 0;
+            ui.gameState.loseTimeout = setTimeout(() => {
+                if (ui.subMode === 'PLAY_GAME' && ui.activeGameId === 'DIG_TREASURE' && ui.gameState.result === null) {
+                    finishMiniGame(false);
+                }
+            }, 4200);
+        } else if (gameId === 'TAIL_SPIN') {
+            ui.gameState.angle = 0;
+            gameLoopTimer = setInterval(() => {
+                if (ui.gameState.result !== null) return;
+                ui.gameState.angle = (ui.gameState.angle + 14) % 360;
+                renderStageSVG();
+            }, 50);
+        } else if (gameId === 'HIGH_LOW') {
+            ui.gameState.currCard = Math.floor(Math.random() * 7) + 2; // 2~8
+            let next = Math.floor(Math.random() * 9) + 1;
+            while (next === ui.gameState.currCard) next = Math.floor(Math.random() * 9) + 1;
+            ui.gameState.nextCard = next;
+        } else if (gameId === 'FLY_DISC') {
+            ui.gameState.discX = 190;
+            gameLoopTimer = setInterval(() => {
+                if (ui.gameState.result !== null) return;
+                ui.gameState.discX -= 7.5;
+                if (ui.gameState.discX < 25) {
+                    finishMiniGame(false);
+                    return;
+                }
+                renderStageSVG();
+            }, 55);
+        } else if (gameId === 'BALLOON_POP') {
+            ui.gameState.balloonSize = 10;
+            ui.gameState.popped = false;
+            ui.gameState.loseTimeout = setTimeout(() => {
+                if (ui.subMode === 'PLAY_GAME' && ui.activeGameId === 'BALLOON_POP' && ui.gameState.result === null) {
+                    finishMiniGame(false);
+                }
+            }, 4500);
+        } else if (gameId === 'BOBA_SHAKE') {
+            ui.gameState.shakes = 0;
+            ui.gameState.loseTimeout = setTimeout(() => {
+                if (ui.subMode === 'PLAY_GAME' && ui.activeGameId === 'BOBA_SHAKE' && ui.gameState.result === null) {
+                    finishMiniGame(false);
+                }
+            }, 4200);
+        } else if (gameId === 'NIGHT_RING') {
+            ui.gameState.ringX = 40;
+            ui.gameState.dir = 1;
+            gameLoopTimer = setInterval(() => {
+                if (ui.gameState.result !== null) return;
+                ui.gameState.ringX += ui.gameState.dir * 8;
+                if (ui.gameState.ringX >= 165) ui.gameState.dir = -1;
+                if (ui.gameState.ringX <= 35) ui.gameState.dir = 1;
+                renderStageSVG();
+            }, 55);
+        } else if (gameId === 'SHRIMP_FISH') {
+            ui.gameState.biting = false;
+            ui.gameState.timeout = setTimeout(() => {
+                if (ui.subMode === 'PLAY_GAME' && ui.activeGameId === 'SHRIMP_FISH' && ui.gameState.result === null) {
+                    ui.gameState.biting = true;
+                    audio.beepAlert();
+                    renderStageSVG();
+                    ui.gameState.loseTimeout = setTimeout(() => {
+                        if (ui.subMode === 'PLAY_GAME' && ui.activeGameId === 'SHRIMP_FISH' && ui.gameState.result === null) {
+                            finishMiniGame(false);
+                        }
+                    }, 1050);
+                }
+            }, 1300 + Math.random() * 1700);
+        } else if (gameId === 'RED_LIGHT') {
+            ui.gameState.looking = false;
+            ui.gameState.steps = 0;
+            gameLoopTimer = setInterval(() => {
+                if (ui.gameState.result !== null) return;
+                ui.gameState.looking = !ui.gameState.looking;
+                audio.beepSelect();
+                renderStageSVG();
+            }, 1100);
+        } else if (gameId === 'DRUM_COUNT') {
+            const target = Math.floor(Math.random() * 5) + 2; // 2~6 下
+            ui.gameState.targetBeats = target;
+            ui.gameState.guessCount = 2;
+            ui.gameState.playingSound = true;
+            let count = 0;
+            gameLoopTimer = setInterval(() => {
+                if (count < target) {
+                    audio.playPop(320 + count * 30, 0.08, 'triangle');
+                    count++;
+                } else {
+                    ui.gameState.playingSound = false;
+                    stopGameLoop();
+                    renderStageSVG();
+                }
+            }, 520);
+        } else if (gameId === 'BUBBLE_SCRUB') {
+            ui.gameState.bubbles = 0;
+            ui.gameState.loseTimeout = setTimeout(() => {
+                if (ui.subMode === 'PLAY_GAME' && ui.activeGameId === 'BUBBLE_SCRUB' && ui.gameState.result === null) {
+                    finishMiniGame(false);
+                }
+            }, 4000);
+        } else if (gameId === 'STAR_CATCH') {
+            ui.gameState.playerX = 100;
+            ui.gameState.starX = 45 + Math.floor(Math.random() * 110);
+            ui.gameState.starY = 30;
+            ui.gameState.score = 0;
+            gameLoopTimer = setInterval(() => {
+                if (ui.gameState.result !== null) return;
+                ui.gameState.starY += 6.5;
+                if (ui.gameState.starY >= 104 && Math.abs(ui.gameState.starX - ui.gameState.playerX) < 28) {
+                    ui.gameState.score++;
+                    audio.beepHappy();
+                    if (ui.gameState.score >= 3) {
+                        finishMiniGame(true);
+                        return;
+                    }
+                    ui.gameState.starX = 45 + Math.floor(Math.random() * 110);
+                    ui.gameState.starY = 30;
+                } else if (ui.gameState.starY > 125) {
+                    finishMiniGame(false);
+                    return;
+                }
+                renderStageSVG();
+            }, 85);
+        }
+
+        renderOverlayPanel();
+        renderStageSVG();
+        updateUI();
+    }
+
+    function finishMiniGame(isWin, customResult = null) {
+        stopGameLoop();
+        clearTimeout(ui.gameState.timeout);
+        clearTimeout(ui.gameState.loseTimeout);
+        ui.gameState.result = customResult || (isWin ? 'WIN' : 'LOSE');
+        state.energy = Math.max(0, state.energy - 1);
+
+        // 玩耍五次後身體會變髒，需要洗澡才會變乾淨
+        state.playDirtCount = (state.playDirtCount || 0) + 1;
+        let gotDirtyNow = false;
+        if (state.playDirtCount >= 5) {
+            state.playDirtCount = 0;
+            state.cleanliness = Math.min(state.cleanliness, 1);
+            gotDirtyNow = true;
+        }
+
+        if (isWin) {
+            state.happiness = Math.min(4, state.happiness + 1);
+            state.affection = Math.min(5, state.affection + 1);
+            gainExp(4);
+            audio.beepHappy();
+        } else {
+            gainExp(1);
+            audio.beepCancel();
+        }
+        if (gotDirtyNow) {
+            triggerSpeech('玩了五次滿身泥巴啦！快帶我去洗澡變乾淨汪！', 4);
+        } else if (state.energy <= 1) {
+            triggerSpeech(`體力剩 ${state.energy} 格好累喔…按「睡覺」每1分鐘能補1格體力汪！`, 4.2);
+        }
+        saveState();
+        renderStageSVG();
+        updateUI();
+    }
+
+    // 7. 按鍵與互動處理 (A: 選擇 / B: 確定 / C: 返回或摸摸頭)
+    function handleButtonA() {
+        audio.beepSelect();
+        if (state.phase === 'EGG') {
+            if (ui.subMode === 'NONE') {
+                ui.subMode = 'HATCH_SELECT';
+                ui.subCursor = 0;
+            } else if (ui.subMode === 'HATCH_SELECT') {
+                ui.subCursor = (ui.subCursor + 1) % (SHIBA_CAST.length + 1);
+            }
+            renderOverlayPanel();
+            return;
+        }
+        if (state.phase === 'RUNAWAY') {
+            if (ui.subMode === 'WRITE_LETTER') {
+                ui.subCursor = (ui.subCursor + 1) % RECALL_LETTERS.length;
+                renderOverlayPanel();
+            }
+            return;
+        }
+        if (state.phase !== 'PLAYING') return;
+
+        if (ui.subMode === 'NONE') {
+            ui.menuIndex = (ui.menuIndex + 1) % 6;
+            updateUI();
+        } else if (ui.subMode === 'FEED_MENU') {
+            ui.subCursor = (ui.subCursor + 1) % FOOD_ITEMS.length;
+            renderOverlayPanel();
+        } else if (ui.subMode === 'PLAY_MENU') {
+            ui.subCursor = (ui.subCursor + 1) % PLAY_GAMES.length;
+            renderOverlayPanel();
+        } else if (ui.subMode === 'PLAY_GAME' && ui.gameState.result === null) {
+            if (ui.activeGameId === 'GUESS_LR') {
+                finishMiniGame('LEFT' === ui.gameState.targetDir);
+            } else if (ui.activeGameId === 'CATCH_BONE' || ui.activeGameId === 'STAR_CATCH') {
+                ui.gameState.playerX = Math.max(42, ui.gameState.playerX - 18);
+                renderStageSVG();
+            } else if (ui.activeGameId === 'RPS') {
+                ui.gameState.playerChoice = (ui.gameState.playerChoice + 1) % 3;
+                renderStageSVG();
+            } else if (ui.activeGameId === 'SIMON_MEMORY' && ui.gameState.showingIndex === -1) {
+                handleSimonInput('Z');
+            } else if (ui.activeGameId === 'DIG_TREASURE') {
+                ui.gameState.digProgress = (ui.gameState.digProgress || 0) + 1;
+                audio.beepSelect();
+                if (ui.gameState.digProgress >= 10) finishMiniGame(true);
+                else renderStageSVG();
+            } else if (ui.activeGameId === 'HIGH_LOW') {
+                finishMiniGame(ui.gameState.nextCard < ui.gameState.currCard);
+            } else if (ui.activeGameId === 'BOBA_SHAKE') {
+                ui.gameState.shakes = (ui.gameState.shakes || 0) + 1;
+                if (ui.gameState.shakes >= 12) finishMiniGame(true);
+                else renderStageSVG();
+            } else if (ui.activeGameId === 'RED_LIGHT') {
+                if (ui.gameState.looking) {
+                    finishMiniGame(false);
+                } else {
+                    ui.gameState.steps = (ui.gameState.steps || 0) + 1;
+                    if (ui.gameState.steps >= 10) finishMiniGame(true);
+                    else renderStageSVG();
+                }
+            } else if (ui.activeGameId === 'DRUM_COUNT' && !ui.gameState.playingSound) {
+                ui.gameState.guessCount = ui.gameState.guessCount >= 6 ? 2 : ui.gameState.guessCount + 1;
+                renderStageSVG();
+            }
+        }
+    }
+
+    function handleSimonInput(key) {
+        const gs = ui.gameState;
+        if (!gs.seq || gs.result !== null) return;
+        const expected = gs.seq[gs.inputIdx];
+        if (key === expected) {
+            audio.beepSelect();
+            gs.inputIdx++;
+            if (gs.inputIdx >= gs.seq.length) {
+                finishMiniGame(true);
+            } else {
+                renderStageSVG();
+            }
+        } else {
+            finishMiniGame(false);
+        }
+    }
+
+    function cleanPoopAction(singleClick = false) {
+        if (state.phase !== 'PLAYING') return;
+        const hasMess = state.poopCount > 0 || (state.crumbCount || 0) > 0 || state.cleanliness < 4;
+        if (hasMess) {
+            state.poopCount = 0;
+            state.crumbCount = 0;
+            state.cleanliness = 4;
+            state.happiness = Math.min(4, state.happiness + 1);
+            gainExp(2);
+            audio.beepHappy();
+            triggerAnim('happy', 1.6);
+            triggerSpeech(singleClick ? '點一下就幫我清乾淨了，謝謝主人汪！' : '亮晶晶！走廊的便便和食物碎屑都清乾淨汪！');
+            saveState();
+        } else {
+            triggerSpeech('地板已經很乾淨囉～');
+        }
+        renderStageSVG();
+        updateUI();
+    }
+
+    function handleButtonB() {
+        if (state.phase === 'EGG') {
+            const chosenId = ui.subMode === 'HATCH_SELECT' && ui.subCursor > 0
+                ? SHIBA_CAST[ui.subCursor - 1].id
+                : SHIBA_CAST[Math.floor(Math.random() * SHIBA_CAST.length)].id;
+            startHatching(chosenId);
+            return;
+        }
+        if (state.phase === 'RUNAWAY') {
+            if (ui.subMode === 'NONE') {
+                audio.beepConfirm();
+                ui.subMode = 'WRITE_LETTER';
+                ui.subCursor = 0;
+                renderOverlayPanel();
+            } else if (ui.subMode === 'WRITE_LETTER') {
+                // 寄出信件，感動喚回離家出走的小彩柴！
+                const shiba = getCurrentShiba();
+                state.phase = 'PLAYING';
+                state.happiness = 3;
+                state.hunger = Math.max(2, state.hunger);
+                state.energy = Math.max(3, state.energy);
+                ui.subMode = 'NONE';
+                audio.beepHappy();
+                triggerAnim('happy', 2.4);
+                triggerSpeech(`收到信件感動跑回家啦！「謝謝你還想著我汪❤️」`, 4.2);
+                saveState();
+                renderOverlayPanel();
+                renderStageSVG();
+                updateUI();
+            }
+            return;
+        }
+        if (state.phase !== 'PLAYING') return;
+
+        if (ui.subMode === 'FEED_MENU') {
+            const food = FOOD_ITEMS[ui.subCursor];
+            const shiba = getCurrentShiba();
+            if (state.isSleeping) {
+                audio.beepCancel();
+                ui.subMode = 'NONE';
+                renderOverlayPanel();
+                triggerSpeech('Zzz… 睡覺中不能吃點心喔…');
+                return;
+            }
+            const isFav = isFavoriteFood(shiba, food);
+            state.hunger = Math.min(4, state.hunger + food.hunger);
+            state.happiness = Math.min(4, state.happiness + food.happy + (isFav ? 1 : 0));
+            state.affection = Math.min(5, state.affection + 1);
+            gainExp(isFav ? 5 : 3);
+
+            // 連續餵食滿 5 次，走廊地板會出現食物碎屑（非便便）
+            state.feedStreakCount = (state.feedStreakCount || 0) + 1;
+            let droppedCrumbs = false;
+            if (state.feedStreakCount >= 5) {
+                state.feedStreakCount = 0;
+                if ((state.crumbCount || 0) < 2) {
+                    state.crumbCount = (state.crumbCount || 0) + 1;
+                    state.cleanliness = Math.max(0, state.cleanliness - 1);
+                    droppedCrumbs = true;
+                }
+            }
+
+            ui.subMode = 'NONE';
+            renderOverlayPanel();
+            if (isFav) {
+                audio.beepHappy();
+                triggerAnim('eat_fav', 2.8, food.id);
+                const favMsg = shiba.favFoodQuote.replace('{food}', food.name);
+                triggerSpeech(droppedCrumbs ? `${favMsg}（吃太開心掉滿地碎屑啦～）` : favMsg, 3.8);
+            } else {
+                audio.beepEat();
+                triggerAnim('eat', 2.2, food.id);
+                const baseMsg = `${food.name}！${food.msg}`;
+                triggerSpeech(droppedCrumbs ? `${baseMsg}（連續吃五餐掉出食物碎屑了，記得清潔喔！）` : baseMsg, 3.6);
+            }
+            saveState();
+            updateUI();
+            return;
+        }
+
+        if (ui.subMode === 'PLAY_MENU') {
+            audio.beepConfirm();
+            startMiniGame(PLAY_GAMES[ui.subCursor].id);
+            return;
+        }
+
+        if (ui.subMode === 'PLAY_GAME') {
+            if (ui.gameState.result !== null) {
+                audio.beepConfirm();
+                ui.subMode = 'NONE';
+                renderStageSVG();
+                updateUI();
+                return;
+            }
+            if (ui.activeGameId === 'GUESS_LR') {
+                finishMiniGame('RIGHT' === ui.gameState.targetDir);
+            } else if (ui.activeGameId === 'TOSS_BALL') {
+                const isHit = ui.gameState.power >= 38 && ui.gameState.power <= 62;
+                finishMiniGame(isHit);
+            } else if (ui.activeGameId === 'CATCH_BONE' || ui.activeGameId === 'STAR_CATCH') {
+                ui.gameState.playerX = Math.min(158, ui.gameState.playerX + 18);
+                renderStageSVG();
+            } else if (ui.activeGameId === 'RPS') {
+                const cpu = Math.floor(Math.random() * 3);
+                const p = ui.gameState.playerChoice;
+                ui.gameState.cpuChoice = cpu;
+                if (p === cpu) finishMiniGame(false, 'DRAW');
+                else if ((p === 0 && cpu === 1) || (p === 1 && cpu === 2) || (p === 2 && cpu === 0)) finishMiniGame(true);
+                else finishMiniGame(false);
+            } else if (ui.activeGameId === 'PET_RHYTHM') {
+                const diff = Math.abs(ui.gameState.pulseRadius - 18);
+                finishMiniGame(diff <= 5.5);
+            } else if (ui.activeGameId === 'SNACK_REFLEX') {
+                if (!ui.gameState.signalReady) {
+                    ui.gameState.early = true;
+                    finishMiniGame(false);
+                } else {
+                    finishMiniGame(true);
+                }
+            } else if (ui.activeGameId === 'SIMON_MEMORY' && ui.gameState.showingIndex === -1) {
+                handleSimonInput('X');
+            } else if (ui.activeGameId === 'WALK_JUMP' && !ui.gameState.jumping) {
+                ui.gameState.jumping = true;
+                audio.beepSelect();
+                renderStageSVG();
+                setTimeout(() => {
+                    ui.gameState.jumping = false;
+                    if (ui.subMode === 'PLAY_GAME') renderStageSVG();
+                }, 480);
+            } else if (ui.activeGameId === 'TAIL_SPIN') {
+                const a = ui.gameState.angle;
+                finishMiniGame(a <= 24 || a >= 336);
+            } else if (ui.activeGameId === 'HIGH_LOW') {
+                finishMiniGame(ui.gameState.nextCard > ui.gameState.currCard);
+            } else if (ui.activeGameId === 'FLY_DISC') {
+                finishMiniGame(Math.abs(ui.gameState.discX - 100) <= 18);
+            } else if (ui.activeGameId === 'BALLOON_POP') {
+                ui.gameState.balloonSize += 3.5;
+                audio.beepSelect();
+                if (ui.gameState.balloonSize > 33) {
+                    ui.gameState.popped = true;
+                    finishMiniGame(false);
+                } else if (ui.gameState.balloonSize >= 26) {
+                    finishMiniGame(true);
+                } else {
+                    renderStageSVG();
+                }
+            } else if (ui.activeGameId === 'BOBA_SHAKE') {
+                ui.gameState.shakes = (ui.gameState.shakes || 0) + 1;
+                audio.beepSelect();
+                if (ui.gameState.shakes >= 12) finishMiniGame(true);
+                else renderStageSVG();
+            } else if (ui.activeGameId === 'NIGHT_RING') {
+                finishMiniGame(Math.abs(ui.gameState.ringX - 100) <= 16);
+            } else if (ui.activeGameId === 'SHRIMP_FISH') {
+                if (!ui.gameState.biting) {
+                    ui.gameState.early = true;
+                    finishMiniGame(false);
+                } else {
+                    finishMiniGame(true);
+                }
+            } else if (ui.activeGameId === 'DRUM_COUNT' && !ui.gameState.playingSound) {
+                finishMiniGame(ui.gameState.guessCount === ui.gameState.targetBeats);
+            } else if (ui.activeGameId === 'BUBBLE_SCRUB') {
+                ui.gameState.bubbles = (ui.gameState.bubbles || 0) + 1;
+                audio.beepSelect();
+                if (ui.gameState.bubbles >= 12) finishMiniGame(true);
+                else renderStageSVG();
+            }
+            return;
+        }
+
+        if (ui.subMode === 'STATS_VIEW') {
+            audio.beepCancel();
+            ui.subMode = 'NONE';
+            renderOverlayPanel();
+            return;
+        }
+
+        audio.beepConfirm();
+        const shiba = getCurrentShiba();
+        switch (ui.menuIndex) {
+            case 0: // 餵食
+                ui.subMode = 'FEED_MENU';
+                ui.subCursor = 0;
+                renderOverlayPanel();
+                break;
+            case 1: // 玩耍（體力 <= 1 格時直接搖頭拒絕並提醒先睡覺補體力）
+                if (state.isSleeping) {
+                    triggerSpeech('Zzz… 讓我再睡一下嘛…');
+                    return;
+                }
+                if (state.energy <= 1) {
+                    audio.beepCancel();
+                    triggerSpeech(`體力只剩 ${state.energy} 格好累喔，搖頭拒絕玩耍！先按「睡覺」補滿體力吧汪！`, 4);
+                    return;
+                }
+                ui.subMode = 'PLAY_MENU';
+                ui.subCursor = 0;
+                renderOverlayPanel();
+                break;
+            case 2: // 洗澡（木頭澡盆泡泡浴）
+                if (state.isSleeping) {
+                    triggerSpeech('Zzz… 睡覺中不要把我丟進水裡啦…');
+                    return;
+                }
+                state.cleanliness = 4;
+                state.playDirtCount = 0;
+                state.happiness = Math.min(4, state.happiness + 1);
+                state.affection = Math.min(5, state.affection + 1);
+                gainExp(3);
+                audio.beepHappy();
+                triggerAnim('bath', 2.6);
+                triggerSpeech(shiba.bathQuote, 3.5);
+                saveState();
+                updateUI();
+                break;
+            case 3: // 清潔便便與食物碎屑
+                cleanPoopAction(false);
+                break;
+            case 4: // 睡覺開關燈（身體髒了清潔度 <= 1 時拒絕睡覺並要求先洗澡）
+                if (!state.isSleeping && state.cleanliness <= 1) {
+                    audio.beepCancel();
+                    triggerSpeech('身體髒兮兮的才不要上床睡覺！先帶我去「洗澡」洗香香啦汪！', 4);
+                    return;
+                }
+                state.isSleeping = !state.isSleeping;
+                state.lightsOff = state.isSleeping;
+                renderStageSVG();
+                if (state.isSleeping) {
+                    triggerSpeech('晚安…睡覺每 1 分鐘會回復 1 格體力喔 Zzz…', 4);
+                } else {
+                    audio.beepHappy();
+                    if (state.energy > 1) {
+                        triggerAnim('happy', 1.6);
+                        triggerSpeech(`早安！體力回復到 ${state.energy}/5 格，元氣滿滿汪！`);
+                    } else {
+                        ui.petAnim = 'idle';
+                        renderStageSVG();
+                        triggerSpeech(`早安！目前體力 ${state.energy}/5 格，多睡一下會更有精神喔！`);
+                    }
+                }
+                saveState();
+                updateUI();
+                break;
+            case 5: // 狀態
+                ui.subMode = 'STATS_VIEW';
+                renderOverlayPanel();
+                break;
+        }
+    }
+
+    function petTheShiba() {
+        if (state.phase !== 'PLAYING' || ui.subMode !== 'NONE') return;
+        const shiba = getCurrentShiba();
+        if (state.isSleeping) {
+            audio.beepSelect();
+            triggerSpeech('Zzz… (睡夢中開心地動了動耳朵)');
+        } else {
+            audio.beepHappy();
+            triggerAnim('happy', 1.4);
+            gainExp(1);
+            const q = shiba.quotes[Math.floor(Math.random() * shiba.quotes.length)];
+            triggerSpeech(q);
+            saveState();
+            updateUI();
+        }
+    }
+
+    function handleButtonC() {
+        audio.beepCancel();
+        stopGameLoop();
+        clearTimeout(ui.gameState.timeout);
+        clearTimeout(ui.gameState.loseTimeout);
+        if (ui.subMode !== 'NONE') {
+            ui.subMode = 'NONE';
+            renderOverlayPanel();
+            renderStageSVG();
+            updateUI();
+            return;
+        }
+        petTheShiba();
+    }
+
+    function startHatching(shibaId) {
+        ui.subMode = 'NONE';
+        renderOverlayPanel();
+        state.phase = 'HATCHING';
+        audio.beepHatch();
+        renderStageSVG();
+
+        setTimeout(() => {
+            state.phase = 'PLAYING';
+            state.petId = shibaId;
+            if (!state.unlockedIds.includes(shibaId)) state.unlockedIds.push(shibaId);
+            state.hunger = 3;
+            state.happiness = 4;
+            state.cleanliness = 4;
+            state.energy = 5;
+            state.affection = 3;
+            state.exp = 0;
+            state.level = 1;
+            state.poopCount = 0;
+            state.crumbCount = 0;
+            state.feedStreakCount = 0;
+            state.playDirtCount = 0;
+            state.isSleeping = false;
+            state.lightsOff = false;
+            state.ageTicks = 0;
+
+            const shiba = getCurrentShiba();
+            triggerAnim('happy', 2.0);
+            triggerSpeech(`汪！我是${shiba.name}，請多多指教！`, 4);
+            saveState();
+            renderStageSVG();
+            updateUI();
+        }, 1100);
+    }
+
+    // 8. 時間與狀態定時更新
+    setInterval(() => {
+        if (ui.animTimer > 0) {
+            ui.animTimer -= 0.5;
+            if (ui.animTimer <= 0) {
+                ui.petAnim = 'idle';
+                ui.activeFoodId = null;
+                renderStageSVG();
+            }
+        }
+        if (ui.speechTimer > 0) {
+            ui.speechTimer -= 0.5;
+            if (ui.speechTimer <= 0) updateUI();
+        }
+    }, 500);
+
+    setInterval(() => {
+        if (state.phase !== 'PLAYING') return;
+        for (let step = 0; step < ui.speedMultiplier; step++) {
+            state.ageTicks++;
+            if (state.isSleeping) {
+                // 睡覺每 1 分鐘（60 秒）回復 1 格體力（滿格 5 格）
+                if (state.ageTicks % 60 === 0 && state.energy < 5) {
+                    state.energy++;
+                    audio.beepSelect();
+                    triggerSpeech(`Zzz… 睡香香體力回復了！（${state.energy}/5 格）`, 3.2);
+                    renderStageSVG();
+                    updateUI();
+                    saveState();
+                }
+                continue;
+            }
+            // 每隔 30 分鐘 (1800 秒) 進行一次機率性緩慢下降（平均約 30~60 分鐘掉一格）
+            if (state.ageTicks % 1800 === 0 && Math.random() < 0.72) {
+                const r = Math.random();
+                if (r < 0.45 && state.hunger > 0) state.hunger--;
+                else if (r < 0.75 && state.happiness > 0) state.happiness--;
+                else if (state.cleanliness > 0) state.cleanliness--;
+
+                if (checkRunawayCondition()) return;
+
+                if (state.hunger === 1 || state.happiness <= 1 || state.cleanliness <= 1) {
+                    audio.beepAlert();
+                    if (state.hunger === 1) triggerSpeech('飽足感只剩一格啦…肚子好餓想吃台灣小吃…');
+                    else if (state.cleanliness <= 1) triggerSpeech('毛毛有點黏黏的，想泡熱水澡汪！');
+                    else triggerSpeech('有點憂鬱，再不理我心情歸0就要離家出走囉汪！');
+                }
+                renderStageSVG();
+                saveState();
+                updateUI();
+            }
+            // 每隔 45 分鐘 (2700 秒) 機率性便便
+            if (state.ageTicks % 2700 === 0 && Math.random() < 0.65 && state.poopCount < 2) {
+                state.poopCount++;
+                state.cleanliness = Math.max(0, state.cleanliness - 1);
+                audio.beepAlert();
+                renderStageSVG();
+                triggerSpeech('哎呀…便便了，直接點便便或按清潔幫我清一清！');
+                saveState();
+                updateUI();
+            }
+        }
+    }, 1000);
+
+    // 13. 《七個小彩柴》角色圖鑑彈窗
+    function renderCollectionModal() {
+        const grid = document.getElementById('collectionGrid');
+        document.getElementById('unlockedCountText').textContent = `七個小彩柴全收錄：${SHIBA_CAST.length} / 7 隻`;
+
+        grid.innerHTML = SHIBA_CAST.map(shiba => {
+            const isCurrent = state.phase === 'PLAYING' && state.petId === shiba.id;
+            return `
+                <div class="p-3 rounded-2xl border-3 ${isCurrent ? 'border-[#231815] bg-[#ffedd5]' : 'border-[#231815] bg-white'} shadow-[0_3px_0_#231815] flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-28 rounded-xl bg-[#f6e7cf] border-2 border-[#231815] mb-2 overflow-hidden flex items-center justify-center">
+                            <svg viewBox="35 16 130 124" class="w-28 h-28">
+                                <defs>
+                                    <radialGradient id="cardBlush_${shiba.id}" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#FF8FA3" stop-opacity="0.9"/>
+                                        <stop offset="100%" stop-color="#FFB3C1" stop-opacity="0"/>
+                                    </radialGradient>
+                                </defs>
+                                ${buildShibaCharacterSVG(shiba.type, 'happy').replace(/url\(#cheekBlush\)/g, `url(#cardBlush_${shiba.id})`)}
+                            </svg>
+                        </div>
+                        <div class="flex items-center justify-between mb-0.5">
+                            <span class="font-black text-base text-[#231815]">${shiba.name}</span>
+                            ${isCurrent ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-orange-400 border border-[#231815] text-[#231815] font-black">陪伴中</span>' : ''}
+                        </div>
+                        <div class="text-[11px] font-extrabold text-orange-700 mb-1">${shiba.title}</div>
+                        <p class="text-xs font-medium text-stone-600 leading-relaxed">${shiba.desc}</p>
+                    </div>
+                    <button onclick="adoptSpecificShiba('${shiba.id}')" class="mt-3 w-full py-1.5 rounded-xl border-2 border-[#231815] text-xs font-black transition ${isCurrent ? 'bg-amber-200 text-[#231815]' : 'bg-[#e8ba88] hover:bg-orange-300 text-[#231815] shadow-[0_2px_0_#231815] active:translate-y-0.5'}">
+                        ${isCurrent ? '目前陪伴中' : '切換領養此小彩柴'}
+                    </button>
+                </div>
+            `;
+        }).join('');
+    }
+
+    window.adoptSpecificShiba = function(id) {
+        document.getElementById('collectionModal').classList.add('hidden');
+        startHatching(id);
+    };
+
+    // 14. 事件綁定
+    document.getElementById('btnA').addEventListener('click', handleButtonA);
+    document.getElementById('btnB').addEventListener('click', handleButtonB);
+    document.getElementById('btnC').addEventListener('click', handleButtonC);
+    document.getElementById('svgStage').addEventListener('click', (e) => {
+        if (state.phase === 'RUNAWAY') {
+            audio.beepConfirm();
+            ui.subMode = 'WRITE_LETTER';
+            ui.subCursor = 0;
+            renderOverlayPanel();
+            return;
+        }
+        if (e.target.closest('.poop-item') || e.target.closest('.crumb-item')) {
+            e.stopPropagation();
+            cleanPoopAction(true);
+            return;
+        }
+        petTheShiba();
+    });
+
+    document.querySelectorAll('.menu-icon-item').forEach(el => {
+        el.addEventListener('click', () => {
+            if (state.phase !== 'PLAYING') return;
+            stopGameLoop();
+            const clickedMenu = Number(el.dataset.menu);
+            ui.menuIndex = clickedMenu;
+            audio.beepSelect();
+            if (clickedMenu === 5) {
+                // 點擊「狀態」圖示直接切換詳細狀態卡，再點一次可關閉
+                ui.subMode = ui.subMode === 'STATS_VIEW' ? 'NONE' : 'STATS_VIEW';
+            } else {
+                ui.subMode = 'NONE';
+            }
+            renderOverlayPanel();
+            renderStageSVG();
+            updateUI();
+        });
+    });
+
+    // 點擊頂部常駐狀態列也可以直接開啟／關閉詳細狀態卡
+    document.getElementById('statusBoard').addEventListener('click', () => {
+        if (state.phase !== 'PLAYING') return;
+        stopGameLoop();
+        ui.menuIndex = 5;
+        ui.subMode = ui.subMode === 'STATS_VIEW' ? 'NONE' : 'STATS_VIEW';
+        audio.beepSelect();
+        renderOverlayPanel();
+        renderStageSVG();
+        updateUI();
+    });
+
+    // 鍵盤支援 Z / X / C 快捷操作
+    window.addEventListener('keydown', (e) => {
+        const key = e.key.toLowerCase();
+        if (key === 'z') {
+            const btn = document.getElementById('btnA');
+            btn.classList.add('pressed');
+            setTimeout(() => btn.classList.remove('pressed'), 100);
+            handleButtonA();
+        } else if (key === 'x') {
+            const btn = document.getElementById('btnB');
+            btn.classList.add('pressed');
+            setTimeout(() => btn.classList.remove('pressed'), 100);
+            handleButtonB();
+        } else if (key === 'c') {
+            const btn = document.getElementById('btnC');
+            btn.classList.add('pressed');
+            setTimeout(() => btn.classList.remove('pressed'), 100);
+            handleButtonC();
+        }
+    });
+
+    // 頂部工具列按鈕綁定（七彩柴圖鑑、外殼配色、時間速度、音效開關、重新抽蛋）
+    document.getElementById('btnCollection').addEventListener('click', () => {
+        audio.beepSelect();
+        renderCollectionModal();
+        document.getElementById('collectionModal').classList.remove('hidden');
+    });
+
+    document.getElementById('closeCollectionBtn').addEventListener('click', () => {
+        audio.beepCancel();
+        document.getElementById('collectionModal').classList.add('hidden');
+    });
+
+    document.getElementById('btnResetHatch').addEventListener('click', () => {
+        audio.beepCancel();
+        stopGameLoop();
+        state.phase = 'EGG';
+        state.isSleeping = false;
+        state.lightsOff = false;
+        ui.subMode = 'NONE';
+        document.getElementById('collectionModal').classList.add('hidden');
+        saveState();
+        renderOverlayPanel();
+        renderStageSVG();
+        updateUI();
+    });
+
+    const shellThemes = ['', 'shell-pink', 'shell-cream', 'shell-mint'];
+    let themeIdx = 0;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+        audio.beepSelect();
+        themeIdx = (themeIdx + 1) % shellThemes.length;
+        document.body.className = shellThemes[themeIdx];
+    });
+
+    const speeds = [1, 3, 5];
+    let speedIdx = 0;
+    document.getElementById('btnSpeed').addEventListener('click', (e) => {
+        audio.beepSelect();
+        speedIdx = (speedIdx + 1) % speeds.length;
+        ui.speedMultiplier = speeds[speedIdx];
+        e.currentTarget.textContent = `${ui.speedMultiplier}x`;
+    });
+
+    document.getElementById('btnMute').addEventListener('click', (e) => {
+        audio.muted = !audio.muted;
+        e.currentTarget.textContent = audio.muted ? '🔇' : '🔊';
+        if (!audio.muted) audio.beepSelect();
+    });
+
+    // 頁面載入完成後立即渲染初始畫面（柴柴蛋與和室舞台）
+    renderOverlayPanel();
+    renderStageSVG();
+    updateUI();
+    </script>
+</body>
+</html>
