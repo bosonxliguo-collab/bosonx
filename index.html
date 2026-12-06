@@ -777,6 +777,8 @@
         menuIndex: 0,         // 0:餵食, 1:玩耍, 2:洗澡, 3:清潔, 4:睡覺, 5:狀態
         subMode: 'NONE',      // 'NONE' | 'HATCH_SELECT' | 'FEED_MENU' | 'PLAY_MENU' | 'PLAY_GAME' | 'STATS_VIEW' | 'WRITE_LETTER'
         subCursor: 0,
+        lastFeedCursor: 0,    // 記住上次餵食選項位置 (0 為隨機驚喜，1~21 為指定美食)
+        lastPlayCursor: 0,    // 記住上次玩耍選項位置 (0 為隨機挑戰，1~20 為指定遊戲)
         petAnim: 'idle',      // 'idle' | 'happy' | 'eat' | 'eat_fav' | 'bath'
         animTimer: 0,
         activeFoodId: null,
@@ -1961,25 +1963,25 @@
                 </div>
             `;
         } else if (ui.subMode === 'FEED_MENU') {
-            const item = FOOD_ITEMS[ui.subCursor];
+            const totalFeedOptions = FOOD_ITEMS.length + 1;
+            const isRandomOpt = ui.subCursor === 0;
+            const item = isRandomOpt ? null : FOOD_ITEMS[ui.subCursor - 1];
             const shiba = getCurrentShiba();
-            const isFav = isFavoriteFood(shiba, item);
+            const isFav = !isRandomOpt && isFavoriteFood(shiba, item);
             panel.innerHTML = `
                 <div class="bg-[#ffedd5] -mx-2.5 -mt-2.5 px-2.5 py-1.5 rounded-t-[13px] border-b-[2.5px] border-[#231815] font-black text-xs flex justify-between items-center">
                     <span>🍱 台灣美食＆點心選單</span>
-                    <span class="px-1.5 py-0.5 rounded-md bg-white border-2 border-[#231815] text-[10px]">${ui.subCursor + 1} / ${FOOD_ITEMS.length}</span>
+                    <span class="px-1.5 py-0.5 rounded-md bg-white border-2 border-[#231815] text-[10px]">${ui.subCursor + 1} / ${totalFeedOptions}</span>
                 </div>
-                <div class="my-auto p-2 rounded-xl ${isFav ? 'bg-rose-50 border-rose-500' : 'bg-orange-50/90 border-[#231815]'} border-2">
+                <div class="my-auto p-2 rounded-xl ${isRandomOpt ? 'bg-amber-50 border-[#231815]' : (isFav ? 'bg-rose-50 border-rose-500' : 'bg-orange-50/90 border-[#231815]')} border-2">
                     <div class="flex items-center justify-between gap-1.5">
-                        <span class="font-black text-sm ${isFav ? 'text-rose-600' : 'text-orange-700'}">▶ ${item.name}</span>
-                        <span class="px-2 py-0.5 rounded-full ${isFav ? 'bg-rose-500 text-white' : 'bg-rose-200 text-[#231815]'} border-2 border-[#231815] text-[10px] font-black shrink-0">${isFav ? '😍 最愛！' : item.tag}</span>
+                        <span class="font-black text-sm ${isRandomOpt ? 'text-amber-700' : (isFav ? 'text-rose-600' : 'text-orange-700')}">▶ ${isRandomOpt ? '🎲 隨機驚喜美食' : item.name}</span>
+                        <span class="px-2 py-0.5 rounded-full ${isRandomOpt ? 'bg-amber-300 text-[#231815]' : (isFav ? 'bg-rose-500 text-white' : 'bg-rose-200 text-[#231815]')} border-2 border-[#231815] text-[10px] font-black shrink-0">${isRandomOpt ? '手氣抽餐' : (isFav ? '😍 最愛！' : item.tag)}</span>
                     </div>
                     <div class="mt-1.5 inline-flex items-center gap-2 px-2 py-0.5 rounded-md bg-white border border-[#231815] text-[10.5px] font-black text-[#231815]">
-                        <span>飽足 +${item.hunger}</span>
-                        <span>｜</span>
-                        <span>心情 +${item.happy}</span>
+                        <span>${isRandomOpt ? '從 21 款台灣美味隨機上菜！' : `飽足 +${item.hunger} ｜ 心情 +${item.happy}`}</span>
                     </div>
-                    <div class="text-[10.5px] font-bold text-stone-700 mt-1.5 leading-snug">${item.msg}</div>
+                    <div class="text-[10.5px] font-bold text-stone-700 mt-1.5 leading-snug">${isRandomOpt ? '不知道吃什麼嗎？按確定(X)隨機抽一道美味吧！' : item.msg}</div>
                 </div>
                 <div class="bg-stone-100 -mx-2.5 -mb-2.5 px-2.5 py-1.5 rounded-b-[13px] border-t-[2.5px] border-[#231815] text-[10.5px] font-black flex justify-between">
                     <span class="px-1.5 py-0.5 rounded bg-amber-200 border border-[#231815]">選擇(Z): 下一道</span>
@@ -1987,19 +1989,21 @@
                 </div>
             `;
         } else if (ui.subMode === 'PLAY_MENU') {
-            const game = PLAY_GAMES[ui.subCursor];
+            const totalPlayOptions = PLAY_GAMES.length + 1;
+            const isRandomGame = ui.subCursor === 0;
+            const game = isRandomGame ? null : PLAY_GAMES[ui.subCursor - 1];
             panel.innerHTML = `
                 <div class="bg-[#fef3c7] -mx-2.5 -mt-2.5 px-2.5 py-1.5 rounded-t-[13px] border-b-[2.5px] border-[#231815] font-black text-xs flex justify-between items-center">
                     <span>🎮 選擇玩耍小遊戲</span>
-                    <span class="px-1.5 py-0.5 rounded-md bg-white border-2 border-[#231815] text-[10px]">${ui.subCursor + 1} / ${PLAY_GAMES.length}</span>
+                    <span class="px-1.5 py-0.5 rounded-md bg-white border-2 border-[#231815] text-[10px]">${ui.subCursor + 1} / ${totalPlayOptions}</span>
                 </div>
                 <div class="my-auto p-2 rounded-xl bg-amber-50/90 border-2 border-[#231815] flex items-center gap-2.5">
                     <div class="w-11 h-11 shrink-0 rounded-xl bg-white border-2 border-[#231815] flex items-center justify-center text-2xl shadow-[0_2px_0_#231815]">
-                        ${game.icon}
+                        ${isRandomGame ? '🎲' : game.icon}
                     </div>
                     <div class="min-w-0 flex-1">
-                        <div class="font-black text-sm text-orange-700">▶ ${game.name}</div>
-                        <div class="text-[11px] font-bold text-stone-700 mt-0.5 leading-snug">${game.desc}</div>
+                        <div class="font-black text-sm text-orange-700">▶ ${isRandomGame ? '隨機挑戰小遊戲' : game.name}</div>
+                        <div class="text-[11px] font-bold text-stone-700 mt-0.5 leading-snug">${isRandomGame ? '從 20 款迷你小遊戲中隨機抽出一個來挑戰！' : game.desc}</div>
                     </div>
                 </div>
                 <div class="bg-stone-100 -mx-2.5 -mb-2.5 px-2.5 py-1.5 rounded-b-[13px] border-t-[2.5px] border-[#231815] text-[10.5px] font-black flex justify-between">
@@ -2339,10 +2343,12 @@
             ui.menuIndex = (ui.menuIndex + 1) % 6;
             updateUI();
         } else if (ui.subMode === 'FEED_MENU') {
-            ui.subCursor = (ui.subCursor + 1) % FOOD_ITEMS.length;
+            ui.subCursor = (ui.subCursor + 1) % (FOOD_ITEMS.length + 1);
+            ui.lastFeedCursor = ui.subCursor;
             renderOverlayPanel();
         } else if (ui.subMode === 'PLAY_MENU') {
-            ui.subCursor = (ui.subCursor + 1) % PLAY_GAMES.length;
+            ui.subCursor = (ui.subCursor + 1) % (PLAY_GAMES.length + 1);
+            ui.lastPlayCursor = ui.subCursor;
             renderOverlayPanel();
         } else if (ui.subMode === 'PLAY_GAME' && ui.gameState.result === null) {
             if (ui.activeGameId === 'GUESS_LR') {
@@ -2453,7 +2459,10 @@
         if (state.phase !== 'PLAYING') return;
 
         if (ui.subMode === 'FEED_MENU') {
-            const food = FOOD_ITEMS[ui.subCursor];
+            ui.lastFeedCursor = ui.subCursor;
+            const food = ui.subCursor === 0
+                ? FOOD_ITEMS[Math.floor(Math.random() * FOOD_ITEMS.length)]
+                : FOOD_ITEMS[ui.subCursor - 1];
             const shiba = getCurrentShiba();
             if (state.isSleeping) {
                 audio.beepCancel();
@@ -2499,8 +2508,12 @@
         }
 
         if (ui.subMode === 'PLAY_MENU') {
+            ui.lastPlayCursor = ui.subCursor;
             audio.beepConfirm();
-            startMiniGame(PLAY_GAMES[ui.subCursor].id);
+            const chosenGame = ui.subCursor === 0
+                ? PLAY_GAMES[Math.floor(Math.random() * PLAY_GAMES.length)]
+                : PLAY_GAMES[ui.subCursor - 1];
+            startMiniGame(chosenGame.id);
             return;
         }
 
@@ -2600,12 +2613,12 @@
         audio.beepConfirm();
         const shiba = getCurrentShiba();
         switch (ui.menuIndex) {
-            case 0: // 餵食
+            case 0: // 餵食（停留在上次選擇位置）
                 ui.subMode = 'FEED_MENU';
-                ui.subCursor = 0;
+                ui.subCursor = ui.lastFeedCursor || 0;
                 renderOverlayPanel();
                 break;
-            case 1: // 玩耍（體力 <= 1 格時直接搖頭拒絕並提醒先睡覺補體力）
+            case 1: // 玩耍（體力 <= 1 格時直接搖頭拒絕並提醒先睡覺補體力，停留在上次選擇位置）
                 if (state.isSleeping) {
                     triggerSpeech('Zzz… 讓我再睡一下嘛…');
                     return;
@@ -2616,7 +2629,7 @@
                     return;
                 }
                 ui.subMode = 'PLAY_MENU';
-                ui.subCursor = 0;
+                ui.subCursor = ui.lastPlayCursor || 0;
                 renderOverlayPanel();
                 break;
             case 2: // 洗澡（木頭澡盆泡泡浴）
