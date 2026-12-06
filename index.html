@@ -38,6 +38,12 @@
             box-sizing: border-box;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        html, body {
+            touch-action: manipulation;
+            overscroll-behavior: none;
         }
 
         body {
@@ -2958,6 +2964,15 @@
     });
 
     // 頁面載入完成後立即渲染初始畫面（柴柴蛋與和室舞台）
+    let lastTouchEndTime = 0;
+    document.addEventListener('touchend', (e) => {
+        const now = Date.now();
+        if (now - lastTouchEndTime <= 300) {
+            e.preventDefault();
+        }
+        lastTouchEndTime = now;
+    }, { passive: false });
+
     renderOverlayPanel();
     renderStageSVG();
     updateUI();
